@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <title>FilmQUIZ – Verbindungstest 01</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,sans-serif;color:#f3f4f7;background:#11131b;line-height:1.55}
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+    main{max-width:560px;margin:0 auto}
+    h1{font-size:clamp(28px,6vw,36px);line-height:1.1;margin:.3rem 0 1rem}
+    .brand{color:#d8b66c;font-size:1.2rem;font-weight:800;letter-spacing:.03em}
+    .muted{color:#b4bdcb}
+    section{background:#20242d;border:1px solid #343a48;border-radius:16px;padding:20px;margin-top:18px}
+    label{display:block;font-weight:650;margin-bottom:8px}
+    input,button{width:100%;font:inherit;border-radius:10px;min-height:48px}
+    input{padding:10px 12px;color:#f3f4f7;background:#11131b;border:1px solid #737d90}
+    input:focus,button:focus-visible{outline:2px solid #f3d48f;outline-offset:3px}
+    button{margin-top:14px;padding:12px 16px;border:0;background:#d8b66c;color:#11131b;font-weight:750;cursor:pointer}
+    button.secondary{background:transparent;color:#f3f4f7;border:1px solid #737d90}
+    button:disabled{opacity:.55;cursor:default}
+    ul{list-style:none;padding:0;margin:0}
+    li{padding:12px 0;border-bottom:1px solid #343a48;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    li:last-child{border:0}
+    .status{font-weight:700;text-align:right}
+    .success{color:#61cb8b}.failure{color:#ff9797}
+    #summary{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+    small{display:block;color:#b4bdcb}
+  </style>
+</head>
+<body><main>
+  <div class="brand">FILMQUIZ</div>
+  <h1>Verbindungstest 01</h1>
+  <p class="muted">Prüft, ob der Browser unsere isolierte Google-Apps-Script-Test-Web-App erreichen und ihre Antworten lesen kann.</p>
+  <section>
+    <label for="endpoint">Web-App-URL des Testprojekts</label>
+    <input id="endpoint" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" required>
+    <small>Nur die /exec-Adresse des separaten Testprojekts. Keine Schlüssel, Einladungslinks oder privaten Backend-URLs eingeben.</small>
+    <button id="run" type="button">Verbindung testen</button>
+    <p id="validation" class="failure" role="alert" hidden></p>
+  </section>
+  <section aria-label="Testergebnisse">
+    <ul>
+      <li><span>GET · Abruf</span><span id="get" class="status">Bereit</span></li>
+      <li><span>POST · Antwort auf Testdaten</span><span id="post" class="status">Bereit</span></li>
+      <li><span>Unbekannte Aktion abgewiesen</span><span id="reject" class="status">Bereit</span></li>
+    </ul>
+    <p id="summary" class="muted" role="status" aria-live="polite">Noch kein Test ausgeführt.</p>
+    <button type="button" class="secondary" id="copy" disabled>Protokoll kopieren</button>
+    <small id="copyStatus" aria-live="polite"></small>
+  </section>
+  <p class="muted"><small>Es werden weder Film- noch Profildaten gelesen oder gespeichert. Der Test untersucht nur den Transport und die erlaubten Testaktionen. Eine echte Anmeldung oder Berechtigungsprüfung wird damit noch nicht getestet.</small></p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const resultIds = ['get','post','reject'];
+let report = '';
+function validateEndpoint(value) {
+  const url = new URL(value.trim());
+  if (url.protocol !== 'https:' || url.host !== 'script.google.com' ||
+      url.username || url.password || url.search || url.hash ||
+      !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname)) {
+    throw new Error('Bitte die vollständige https://script.google.com/macros/s/…/exec-Adresse ohne Zusatzparameter eingeben.');
+  }
+  return url.href;
+}
+function nonce() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,'0')).join('');
+}
+async function request(endpoint, method, data) {
+  const url = new URL(endpoint);
+  const options = {method, mode:'cors', credentials:'omit', redirect:'follow', referrerPolicy:'no-referrer'};
+  if (method === 'GET') {
+    for (const [k,v] of Object.entries(data)) url.searchParams.set(k,v);
+  } else {
+    options.headers = {'Content-Type':'text/plain;charset=UTF-8'};
+    options.body = JSON.stringify(data);
+  }
+  const controller = new AbortController();
+  options.signal = controller.signal;
+  const timer = setTimeout(()=>controller.abort(), 25000);
+  try {
+    const response = await fetch(url.href, options);
+    if (!response.ok) throw new Error('HTTP '+response.status);
+    let json;
+    try { json = await response.json(); } catch (_) { throw new Error('Keine gültige JSON-Antwort (ggf. Google-Anmeldeseite)'); }
+    if (!json || json.service !== 'filmquiz-probe' || json.version !== 1) throw new Error('Falscher Testdienst oder falsche Version');
+    return json;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('Zeitlimit erreicht');
+    if (e instanceof TypeError) throw new Error('Verbindung blockiert oder gestört (z.B. CORS, Freigabe, Netzwerk)');
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+async function runTests() {
+  $('validation').hidden = true;
+  let endpoint;
+  try { endpoint = validateEndpoint($('endpoint').value); }
+  catch (_) {
+    $('validation').textContent = 'Bitte eine gültige Web-App-Adresse des Testprojekts mit /exec ohne Zusatzparameter eingeben.';
+    $('validation').hidden = false;
+    return;
+  }
+  $('run').disabled = true; $('endpoint').disabled = true; $('copy').disabled = true;
+  $('copyStatus').textContent = '';
+  report = '';
+  resultIds.forEach(id=>{$(id).className='status';$(id).textContent='Wartet';});
+  $('summary').textContent = 'Verbindung wird geprüft …';
+  const lines = [];
+  let passed = 0;
+  const tests = [
+    {id:'get',label:'GET',method:'GET',action:'ping'},
+    {id:'post',label:'POST',method:'POST',action:'ping'},
+    {id:'reject',label:'Unbekannte Aktion',method:'POST',action:'not-allowed'}
+  ];
+  try {
+    for (const test of tests) {
+      const row = $(test.id); row.textContent = 'Prüfe …';
+      try {
+        const challenge = nonce();
+        const json = await request(endpoint,test.method,{action:test.action,nonce:challenge});
+        const expected = test.id === 'reject'
+          ? json.ok === false && json.code === 'ACTION_NOT_ALLOWED'
+          : json.ok === true && json.nonce === challenge && json.method === test.method;
+        if (!expected) throw new Error('Unerwartete Antwort');
+        passed++; row.textContent='OK';row.classList.add('success');lines.push(test.label+': OK');
+      } catch(e) {
+        row.textContent='Fehler';row.classList.add('failure');
+        // Nur kontrollierte Fehlermeldungen ausgeben; keine Ziel-URLs oder Rohantworten.
+        const reason = /^(HTTP \d{3}|Keine gültige JSON-Antwort \(ggf\. Google-Anmeldeseite\)|Falscher Testdienst oder falsche Version|Zeitlimit erreicht|Verbindung blockiert oder gestört \(z\.B\. CORS, Freigabe, Netzwerk\)|Unerwartete Antwort)$/.test(e.message) ? e.message : 'Test fehlgeschlagen';
+        lines.push(test.label+': FEHLER – '+reason);
+      }
+    }
+    report = ['FILMQUIZ – Verbindungstest 01',...lines,'Ergebnis: '+passed+'/3','Zeit: '+new Date().toISOString()].join('\n');
+    $('summary').textContent = report;
+    $('copy').disabled = false;
+  } finally { $('run').disabled=false; $('endpoint').disabled=false; }
+}
+$('run').addEventListener('click',runTests);
+$('copy').addEventListener('click',async ()=>{
+  try { await navigator.clipboard.writeText(report); $('copyStatus').textContent='Protokoll kopiert.'; }
+  catch(_) { $('copyStatus').textContent='Bitte das Protokoll oben manuell markieren und kopieren.'; }
+});
+</script>
+</body></html>
