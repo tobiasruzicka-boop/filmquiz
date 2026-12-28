@@ -1,0 +1,94 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R9mE6URW8G316kwfiRa+Y9/4KAswt7l3SDIQft+8b4A='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>FilmQUIZ – Anmeldung</title>
+<style>:root{color:#f3f4f7;background:#11131b;font:16px/1.55 system-ui,-apple-system,sans-serif}*{box-sizing:border-box}body{margin:0;padding:24px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}main{max-width:430px;margin:auto}.brand{font-weight:850;font-size:1.25rem;letter-spacing:.04em;color:#d8b66c}h1{font-size:clamp(28px,7vw,36px);line-height:1.1;margin:.6rem 0 1rem}section{background:#20242d;border:1px solid #343a48;border-radius:18px;padding:20px;margin-top:18px}.avatar{border:1px solid #d8b66c;border-radius:50%;width:64px;height:64px;display:grid;place-items:center;background:#3d3544;color:#fff;font-size:26px;font-weight:700}button{width:100%;min-height:48px;font:inherit;border:0;border-radius:10px;background:#d8b66c;color:#11131b;font-weight:750;padding:12px 16px;margin-top:14px;cursor:pointer}button.secondary{background:transparent;color:#f3f4f7;border:1px solid #79818e}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:2px solid #f3d48f;outline-offset:3px}.language{display:flex;gap:8px;justify-content:flex-end}.language button{width:auto;padding:8px 14px;margin:0;min-height:40px}.muted{color:#bec6d2}.good{color:#61cb8b}.bad{color:#ff9797}[hidden]{display:none!important}small{font-size:14px}#device{overflow-wrap:anywhere}</style></head>
+<body><main><div class="brand">FILMQUIZ</div><div class="language" aria-label="Sprache"><button id="de" type="button">DE</button><button id="cs" type="button" class="secondary">CZ</button></div><h1 id="title">Anmeldung</h1>
+<section id="guest"><h2 id="guestTitle">Persönliche Einladung</h2><p id="guestText" class="muted">Öffne deinen persönlichen Einladungslink.</p><button id="login" hidden type="button">Anmeldung aktivieren</button><button id="recover" hidden type="button" class="secondary">Anmeldung erneut prüfen</button></section>
+<section id="member" hidden><div class="avatar" id="avatar"></div><h2 id="name"></h2><p id="memberText" class="good"></p><p id="device" class="muted"></p><button type="button" id="check">Sitzung prüfen</button><button type="button" id="logout" class="secondary">Abmelden</button></section>
+<p id="status" role="status" aria-live="polite"></p><p class="muted"><small id="foot">Anmelde-Pilot: noch kein Quiz und keine Watchlist. Private Filmdaten werden nicht geladen.</small></p></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='filmquiz.auth.session.v1';
+const texts={
+ de:{title:'Anmeldung',guestTitle:'Persönliche Einladung',guestText:'Öffne deinen persönlichen Einladungslink.',ready:'Deine persönliche Einladung ist bereit.',login:'Anmeldung aktivieren',recover:'Anmeldung erneut prüfen',check:'Sitzung prüfen',logout:'Abmelden',memberText:'Angemeldet – dein eigenes Profil ist aktiv.',device:'Gerätekennung: ',foot:'Anmelde-Pilot: noch kein Quiz und keine Watchlist. Private Filmdaten werden nicht geladen.',busy:'Verbindung wird geprüft …',readyStatus:'Einladung erkannt.',invalid:'Einladungslink ungültig oder abgelaufen. Fordere eine neue Einladung an.',network:'Verbindung nicht bestätigt. Bitte erneut prüfen.',loggedOut:'Du bist serverseitig abgemeldet.',storage:'Anmeldung nur für diese geöffnete Seite – Browser-Speicherung nicht verfügbar.',session:'Gespeicherte Anmeldung wird geprüft …',sessionLimit:'Zu viele Geräte. Bitte den Admin kontaktieren.',unauthorized:'Sitzung abgelaufen oder widerrufen. Neue Einladung erforderlich.',existing:'Auf diesem Gerät ist bereits ein Profil angemeldet. Melde dich zuerst ab, wenn du ein anderes aktivieren möchtest.',invalidResponse:'Unbekannte Backend-Antwort. Keine Anmeldung bestätigt.',service:'Backend momentan nicht erreichbar.',needInvite:'Kein Einladungslink vorhanden.',retry:'Anmeldung möglicherweise verarbeitet. Bitte erneut prüfen, bevor du den Link erneut einlöst.'},
+ cs:{title:'Přihlášení',guestTitle:'Osobní pozvánka',guestText:'Otevři svůj osobní odkaz s pozvánkou.',ready:'Tvoje osobní pozvánka je připravena.',login:'Aktivovat přihlášení',recover:'Znovu ověřit přihlášení',check:'Ověřit přihlášení',logout:'Odhlásit se',memberText:'Přihlášeno – tvůj vlastní profil je aktivní.',device:'Identifikátor zařízení: ',foot:'Test přihlášení: kvíz ani seznam zatím nejsou dostupné. Soukromá filmová data se nenačítají.',busy:'Ověřuji spojení …',readyStatus:'Pozvánka rozpoznána.',invalid:'Pozvánka je neplatná nebo vypršela. Požádej o novou.',network:'Spojení nebylo potvrzeno. Zkus to znovu.',loggedOut:'Byl(a) jsi odhlášen(a) na serveru.',storage:'Přihlášení platí jen na otevřené stránce – úložiště není dostupné.',session:'Ověřuji uložené přihlášení …',sessionLimit:'Příliš mnoho zařízení. Kontaktuj správce.',unauthorized:'Přihlášení vypršelo nebo bylo zrušeno. Potřebuješ novou pozvánku.',existing:'Na zařízení je již aktivní profil. Pro změnu se nejprve odhlas.',invalidResponse:'Neznámá odpověď serveru. Přihlášení nepotvrzeno.',service:'Server je momentálně nedostupný.',needInvite:'Chybí odkaz s pozvánkou.',retry:'Přihlášení mohlo být zpracováno. Nejprve jej znovu ověř.'}
+};
+let lang='de',invite=null,pending=null,active=null,busy=false,profile=null,deviceId='',statusKey='',statusClass='';
+const validToken=t=>typeof t==='string'&&/^[a-f0-9]{64}$/.test(t);
+function endpointOf(input){const u=new URL(input);if(u.protocol!=='https:'||u.host!=='script.google.com'||u.username||u.password||u.search||u.hash||!/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname))throw Error('INVALID_ENDPOINT');return u.href}
+function t(k){return texts[lang][k]}
+function say(key,cls='muted'){statusKey=key;statusClass=cls;$('status').textContent=t(key)||'';$('status').className=cls}
+function render(){
+ document.documentElement.lang=lang;
+ for(const id of ['title','guestTitle','login','recover','check','logout','memberText','foot'])$(id).textContent=t(id);
+ $('guestText').textContent=t(invite?'ready':'guestText');
+ $('de').className=lang==='de'?'':'secondary';$('cs').className=lang==='cs'?'':'secondary';
+ $('member').hidden=!profile;$('guest').hidden=!!profile;
+ $('login').hidden=!invite||!!pending||!!active;
+ $('recover').hidden=!pending;
+ for(const id of ['login','recover','check','logout'])$(id).disabled=busy;
+ if(profile){$('name').textContent=profile.displayName;$('avatar').textContent=profile.displayName.slice(0,1).toUpperCase();$('device').textContent=t('device')+deviceId;}
+ if(statusKey)say(statusKey,statusClass);
+}
+function stored(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.version===1&&validToken(v.token)?{token:v.token,endpoint:endpointOf(v.endpoint)}:null}catch(_){return null}}
+function removeStored(){try{localStorage.removeItem(KEY)}catch(_){}}
+function saveSession(v){try{localStorage.setItem(KEY,JSON.stringify({version:1,endpoint:v.endpoint,token:v.token}));return true}catch(_){return false}}
+function token(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')}
+async function api(endpoint,data){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),25000);
+ try{
+  const res=await fetch(endpointOf(endpoint),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',signal:ctl.signal});
+  if(!res.ok)throw Error('NETWORK');
+  let out;try{out=await res.json()}catch(_){throw Error('INVALID_RESPONSE')}
+  if(out?.ok===false)throw Error(['UNAUTHORIZED','INVALID_REQUEST','SESSION_LIMIT','TRY_AGAIN','SERVICE_UNAVAILABLE'].includes(out.code)?out.code:'INVALID_RESPONSE');
+  if(out?.ok!==true||!out.data||typeof out.data!=='object')throw Error('INVALID_RESPONSE');
+  return out.data;
+ }finally{clearTimeout(timer)}
+}
+function confirmed(data){
+ const p=data?.profile;
+ if(!p||!['user_001','user_002'].includes(p.id)||typeof p.displayName!=='string'||!p.displayName||!['de','cs'].includes(p.language)||!['DE','CZ'].includes(p.watchRegion)||!/^[a-f0-9]{16}$/.test(data.deviceId||''))throw Error('INVALID_RESPONSE');
+ return p;
+}
+function accept(session,data){profile=confirmed(data);active=session;deviceId=data.deviceId;lang=profile.language;invite=null;pending=null;const persisted=saveSession(session);say(persisted?'memberText':'storage',persisted?'good':'bad');}
+function keyFor(e){return e?.message==='SESSION_LIMIT'?'sessionLimit':e?.message==='UNAUTHORIZED'?'unauthorized':e?.message==='INVALID_RESPONSE'?'invalidResponse':e?.message==='SERVICE_UNAVAILABLE'?'service':'network'}
+async function operation(fn){if(busy)return;busy=true;say('busy');render();try{await fn()}finally{busy=false;render()}}
+async function verify(session){
+ const d=await api(session.endpoint,{action:'auth.me',sessionToken:session.token});
+ accept(session,d);
+}
+$('login').addEventListener('click',()=>operation(async()=>{
+ if(!invite||active||pending)return;
+ pending={endpoint:invite.endpoint,token:token()};
+ try{const data=await api(pending.endpoint,{action:'auth.redeem',inviteToken:invite.token,sessionToken:pending.token});accept(pending,data)}
+ catch(e){
+  if(e.message==='UNAUTHORIZED'||e.message==='INVALID_REQUEST'||e.message==='SESSION_LIMIT'){pending=null;say(e.message==='SESSION_LIMIT'?'sessionLimit':'invalid','bad');}
+  else {say('retry','bad');} // mögliche erfolgreiche Verarbeitung: Token im RAM für auth.me behalten.
+ }
+}));
+$('recover').addEventListener('click',()=>operation(async()=>{
+ if(!pending)return;
+ try{await verify(pending)}
+ catch(e){if(e.message==='UNAUTHORIZED'){pending=null;say('invalid','bad')}else say(keyFor(e),'bad')}
+}));
+$('check').addEventListener('click',()=>operation(async()=>{
+ if(!active)return;
+ try{await verify(active)}catch(e){if(e.message==='UNAUTHORIZED'){active=null;profile=null;deviceId='';removeStored()}say(keyFor(e),'bad')}
+}));
+$('logout').addEventListener('click',()=>operation(async()=>{
+ if(!active)return;
+ try{const d=await api(active.endpoint,{action:'auth.logout',sessionToken:active.token});if(d.loggedOut!==true)throw Error('INVALID_RESPONSE');}
+ catch(e){if(e.message!=='UNAUTHORIZED'){say(keyFor(e),'bad');return;}}
+ active=null;profile=null;deviceId='';removeStored();say('loggedOut','good');
+}));
+$('de').addEventListener('click',()=>{lang='de';render()});$('cs').addEventListener('click',()=>{lang='cs';render()});
+// Bei Änderung in einem anderen Tab keine veraltete Sitzung weiternutzen.
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)location.reload()});
+(async()=>{
+ const params=new URLSearchParams(location.hash.slice(1));if(params.get('lang')==='cs')lang='cs';
+ try{if(params.has('invite')&&validToken(params.get('invite')))invite={token:params.get('invite'),endpoint:endpointOf(params.get('endpoint')||'')};}catch(_){invite=null}
+ const hasInvalid=params.has('invite')&&!invite;history.replaceState(null,'',location.pathname+location.search);
+ const old=stored();if(old){active=old;busy=true;say('session');render();try{
+   const data=await api(old.endpoint,{action:'auth.me',sessionToken:old.token});const nextInvite=invite;accept(old,data);if(nextInvite){invite=nextInvite;say('existing');}
+ }catch(e){if(e.message==='UNAUTHORIZED'){active=null;removeStored();say('unauthorized','bad')}else{pending=old;active=null;say(keyFor(e),'bad')}}finally{busy=false;render()}}
+ else{say(hasInvalid?'invalid':invite?'readyStatus':'needInvite',hasInvalid?'bad':'muted');render()}
+})();
+</script></body></html>
