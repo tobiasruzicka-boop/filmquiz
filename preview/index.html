@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dd8RdiX/HM+352mv1LiV3cgIjUe2UEptz7noSqET5lg='; style-src 'unsafe-inline'; img-src https://image.tmdb.org https://www.themoviedb.org; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mrPgCIzW/7hutq9SG89p51yKgtJXcpz00uhy5qiMymc='; style-src 'unsafe-inline'; img-src https://image.tmdb.org https://www.themoviedb.org; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>FilmQUIZ – Mobile Vorschau</title>
 <style>
 :root{color-scheme:dark;--bg:#11131b;--panel:#20242d;--line:#333845;--gold:#e5bc66;--gold2:#f1ce84;--ink:#f3f4f7;--muted:#aeb5c2;--red:#fa6b6d;--green:#61cb8b;--pink:#ff8f9e;--shadow:0 12px 30px #0005;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
@@ -18,11 +18,13 @@ main{padding:18px 17px calc(88px + env(safe-area-inset-bottom));min-height:calc(
 @media(max-height:700px){.poster{height:clamp(185px,36vh,255px);width:min(62%,225px)}.quiz-heading{margin-bottom:3px}.progress{margin:8px}.action-row{margin:10px 0 6px}.neutral-row{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-/* Three action circles on every input device. Rating hints also work as buttons. */
-.quiz-action-row{gap:clamp(16px,7vw,32px)}
+/* Four equal action circles on every input device. Rating hints also work as buttons. */
+.quiz-action-row{gap:clamp(8px,3vw,20px)}
 .quiz-action-row .act{max-width:82px}
-.quiz-action-row .act .circle{width:clamp(54px,15vw,62px);height:clamp(54px,15vw,62px)}
+.quiz-action-row .act .circle{width:clamp(48px,14.5vw,62px);height:clamp(48px,14.5vw,62px)}
 .quiz-action-row .act .label{font-size:11.5px}
+.quiz-action-row .act.neutral{color:#b7a3d8}
+.neutral-row .linkbutton{min-height:44px}
 .quiz-swipe-hint .hint-rate{display:inline-flex;align-items:center;min-height:44px;background:transparent;border:0;padding:0 6px;font-size:12px;text-align:left;color:#f08d90;cursor:pointer}
 .quiz-swipe-hint .hint-rate:last-child{color:#8ed8ac;text-align:right}
 .quiz-swipe-hint .hint-rate:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:4px}
@@ -271,7 +273,7 @@ heart:'<path d="M12 21S2 15 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8c0 7-10 13-10 13z" 
 plus:'<path d="M12 4v16M4 12h16"/>',
 refresh:'<path d="M20 7v5h-5M20 12a8 8 0 1 0-3 6M4 17v-5h5"/>',
 chevron:'<path d="m9 6 6 6-6 6"/>',
-smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9h.01M15 9h.01"/>',
+meh:'<circle cx="12" cy="12" r="9"/><path d="M8 14h8M9 9h.01M15 9h.01"/>',
 search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>'
 };
 const ico=n=>'<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+iconPaths[n]+'</svg></span>';
@@ -305,8 +307,8 @@ const leftLabel='← '+(isMatch?D('Kein Interesse','Nemám zájem'):D('Gefällt 
 const hintContent=isMatch?'<span>'+leftLabel+'</span><span style="color:#8ed8ac">'+rightLabel+'</span>':btn('rate',leftLabel,'hint-rate','','data-value="no" aria-label="'+D('Gefällt nicht','Nelíbí se mi')+'"')+btn('rate',rightLabel,'hint-rate','','data-value="yes" aria-label="'+D('Gefällt mir','Líbí se mi')+'"');
 const info='<div class="swipe-deck">'+poster(f)+'<div class="swipe-hint'+(isMatch?'':' quiz-swipe-hint')+'">'+hintContent+'</div><h2 class="film-title">'+title(f)+'</h2><p class="film-meta">'+meta(f)+'</p></div>';
 if(isMatch)return head+info+'<div class="split section">'+btn('interest',D('Kein Interesse','Nemám zájem'),'button danger','x','data-value="no"')+btn('interest',D('Möchte ich sehen','Chci vidět'),'button success','check','data-value="yes"')+'</div>'+btn('add',D('Merken','Uložit'),'button outline full section','bookmark','data-id="'+f.id+'"')+'<p class="tool-note" style="margin-top:12px">'+D('Interessen sind von Bewertungen getrennt. Test auf einem Gerät.','Zájem je oddělený od hodnocení. Test na jednom zařízení.')+'</p>';
-const actions=[['unknown','','quiz',D('Unbekannt','Neznámý'),'unknown'],['rate','favorite','heart',D('Favorit','Oblíbený'),'favorite'],['add','','plus',D('Merken','Uložit'),'add']];
-return head+info+'<div class="action-row quiz-action-row">'+actions.map(([a,v,i,t,c])=>'<button class="act '+c+'" data-action="'+a+'" data-value="'+v+'" data-id="'+f.id+'" aria-label="'+t+'"><span class="circle">'+ico(i)+'</span><span class="label">'+t+'</span></button>').join('')+'</div><div class="neutral-row">'+btn('rate',D('War okay','Ušlo to'),'button outline','smile','data-value="neutral"')+btn('skip',D('Überspringen','Přeskočit'),'linkbutton')+'</div>'+ (pair()?'<p class="tool-note">'+D('Wechselquiz · '+p+' ist dran','Střídavý kvíz · '+p+' je na řadě')+'</p>':'')}
+const actions=[['unknown','','quiz',D('Unbekannt','Neznámý'),'unknown'],['rate','neutral','meh',D('War okay','Ušlo to'),'neutral'],['rate','favorite','heart',D('Favorit','Oblíbený'),'favorite'],['add','','plus',D('Merken','Uložit'),'add']];
+return head+info+'<div class="action-row quiz-action-row">'+actions.map(([a,v,i,t,c])=>'<button class="act '+c+'" data-action="'+a+'" data-value="'+v+'" data-id="'+f.id+'" aria-label="'+t+'"><span class="circle">'+ico(i)+'</span><span class="label">'+t+'</span></button>').join('')+'</div><div class="neutral-row">'+btn('skip',D('Überspringen','Přeskočit'),'linkbutton')+'</div>'+ (pair()?'<p class="tool-note">'+D('Wechselquiz · '+p+' ist dran','Střídavý kvíz · '+p+' je na řadě')+'</p>':'')}
 function listCard(f,context,scope){const key=watchTab==='both'?'both':profile;return '<article class="listcard"><div class="listposter">'+photo(f,'w185')+'</div><div class="listbody"><button class="listtitle" data-action="detail" data-id="'+f.id+'"><strong>'+title(f)+'</strong>'+ico('chevron')+'</button><p class="small">'+f.year+' · '+genres(f)+'</p>'+providerBadge(f,scope)+(context==='tips'?'<p class="small">'+D('Testtitel zum Entdecken','Zkušební titul k objevení')+'</p>':'')+'</div>'+(context==='watch'?btn('remove','×','remove','','data-id="'+f.id+'" aria-label="'+D('Aus Liste entfernen','Odebrat ze seznamu')+'"'):'')+'</article>'}
 function watch(){const key=watchTab==='both'?'both':profile,fs=[...lists[key]].map(find).filter(Boolean).filter(f=>!onlySubs||available(f,key));return pageTitle('Watchlist')+'<div class="tools">'+seg('watchtab',[['mine',D('Meine','Moje')],['both',D('Gemeinsam','Společné')]],watchTab)+'<label class="check"><input type="checkbox" data-change="onlySubs" '+(onlySubs?'checked':'')+'>'+D('Im gewählten Abo enthalten','V mém předplatném')+'</label>'+btn('refresh',D('Streaming aktualisieren','Aktualizovat dostupnost'),'button outline full','refresh')+'<p class="tool-note">'+D('Teststand 29.12.2026 · keine Live-Abfrage','Test 29.12.2026 · bez živého ověření')+'</p></div><div class="cardlist">'+(fs.length?fs.map(f=>listCard(f,'watch',key)).join(''):'<div class="empty">'+ico('bookmark')+'<p>'+D('Noch keine passenden Titel. Merke einen Titel im Quiz oder in den Tipps.','Žádné odpovídající tituly. Ulož titul v kvízu nebo tipech.')+'</p>'+btn('quizmenu',D('Zum Quiz','Do kvízu'),'button outline')+'</div>')+'</div>'}
 function tips(){let fs=films.filter(f=>(tipType==='all'||f.type===tipType)&&(!tipsOnly||available(f,tipsTab))&&(!night.apply||night.time==='all'||(f.type==='movie'&&f.minutes<=+night.time))).filter(f=>!night.apply||night.mood==='any'||f.genre.includes(night.mood));return pageTitle(D('Für euch','Pro vás'),D('Testkatalog – noch keine berechneten Empfehlungen','Testovací katalog – bez výpočtu doporučení'))+'<div class="tools">'+seg('tipstab',[['both',D('Gemeinsam','Společně')],['mine',D('Für mich','Pro mě')]],tipsTab)+seg('tiptype',[['all',D('Beides','Obojí')],['movie',D('Filme','Filmy')],['tv',D('Serien','Seriály')]],tipType)+'<label class="check"><input type="checkbox" data-change="tipsOnly" '+(tipsOnly?'checked':'')+'>'+D('Im Abo enthalten (Testdaten)','V předplatném (test)')+'</label></div><div class="cardlist">'+(fs.length?fs.map(f=>listCard(f,'tips',tipsTab)).join(''):'<div class="empty">'+D('Keine passenden Testtitel.','Žádné odpovídající zkušební tituly.')+btn('clearfilter',D('Filter zurücksetzen','Zrušit filtry'),'button')+'</div>')+'</div>'}
