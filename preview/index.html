@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qM5TgBdl8pe21tZrCKln2Gm1s1XsyxVIDkVbQjsuFZI='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; manifest-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MeHlmTENFBtGzZdGWVau7JIF8Z3ZEitRX95umcXHNxA='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; manifest-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="application-name" content="The Film Box">
 <meta name="apple-mobile-web-app-title" content="The Film Box">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -37,10 +37,13 @@ main{padding:18px 17px calc(88px + env(safe-area-inset-bottom));min-height:calc(
 
 
 /* The Film Box: one approved 3-second splash per document load. */
-.brand{font-size:clamp(16px,5vw,21px);gap:7px;letter-spacing:-.65px}
-.brand .icon{width:clamp(22px,6.8vw,29px);height:clamp(22px,6.8vw,29px)}
+.brand{font-size:clamp(16px,5vw,20px);font-weight:600;gap:8px;letter-spacing:-.4px}
+.brand strong{font-weight:600}
+.brand .icon,.brand-mark{width:clamp(22px,7vw,29px);height:clamp(22px,7vw,29px)}
+.brand-mark{display:block;position:relative;flex:none;overflow:hidden;mix-blend-mode:screen}
+.brand-mark img{position:absolute;display:block;width:465.517241%;height:auto;max-width:none;left:-184.137931%;top:-305.517241%;pointer-events:none}
 .header-right{flex-shrink:0}
-@media(max-width:350px){.brand{font-size:16px;gap:6px;letter-spacing:-.6px}.brand .icon{width:22px;height:22px}}
+@media(max-width:350px){.brand{font-size:16px;gap:6px;letter-spacing:-.4px}.brand .icon,.brand-mark{width:22px;height:22px}}
 #film-box-splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#0b0a0e;touch-action:none;animation:filmBoxCover 3s linear both}
 #film-box-splash[hidden]{display:none}
 #film-box-splash img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 46%;will-change:transform,opacity;backface-visibility:hidden;animation:filmBoxHeartbeat 3s cubic-bezier(.45,0,.55,1) both,filmBoxFade 3s ease-in-out both;pointer-events:none}
@@ -315,9 +318,19 @@ function providerBadge(f,scope){if(f.streamKnown===false)return '<span class="ba
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2300)}
 function show(p,scroll=true){page=p;modalType='';sheetFilm=null;render();if(scroll) window.scrollTo({top:0,behavior:'instant'})}
 function pageTitle(t,sub=''){return '<h1>'+t+'</h1>'+(sub?'<p class="sub" style="margin-top:6px">'+sub+'</p>':'')}
-function renderHeader(){$('#head').innerHTML='<button data-action="home" class="brand" aria-label="The Film Box Home">'+ico('clapper')+'<span>The Film <strong>Box</strong></span></button><div class="header-right">'+btn('lang',language==='de'?'DE / CZ':'CZ / DE','locale')+'<button data-action="profile" class="plain" aria-label="'+D('Profil','Profil')+' '+profile+'">'+avatar(profile)+'</button></div>';$('#notice').textContent=D('Interaktive Vorschau · nur lokale Testdaten','Interaktivní náhled · pouze lokální testovací data');document.documentElement.lang=language==='cz'?'cs':'de'}
+// Reuse the exact approved splash artwork; the header clips only its gold film clapper.
+function brandMark(){const art=$('#film-box-splash img')?.getAttribute('src');return art?'<span class="brand-mark" aria-hidden="true"><img alt="" src="'+art+'" draggable="false"></span>':ico('clapper')}
+function renderHeader(){$('#head').innerHTML='<button data-action="home" class="brand" aria-label="The Film Box Home">'+brandMark()+'<span>The Film <strong>Box</strong></span></button><div class="header-right">'+btn('lang',language==='de'?'DE / CZ':'CZ / DE','locale')+'<button data-action="profile" class="plain" aria-label="'+D('Profil','Profil')+' '+profile+'">'+avatar(profile)+'</button></div>';$('#notice').textContent=D('Interaktive Vorschau · nur lokale Testdaten','Interaktivní náhled · pouze lokální testovací data');document.documentElement.lang=language==='cz'?'cs':'de'}
 function renderNav(){const active=['moviequiz','match','quizmenu','matchdone'].includes(page)?'quizmenu':page==='night'?'home':page==='detail'?prevPage:page;$('#nav').innerHTML=[['home','home',D('Home','Domů')],['quizmenu','quiz',D('Quiz','Kvíz')],['tips','bulb',D('Tipps','Tipy')],['watch','bookmark','Watchlist'],['profile','user',D('Profil','Profil')]].map(([p,i,t])=>btn(p,t,active===p?'active':'',i,active===p?'aria-current="page"':'')).join('')}
-function home(){return '<div class="greeting">'+D('Hallo, ','Ahoj, ')+profile+'!</div><section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><span class="small">Tobi + Tereza</span><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1>'+btn('night',D('Empfehlungen finden','Najít doporučení'),'button primary','play')+'</div></section><div class="section split"><button class="tile" data-action="start" data-value="movie">'+ico('clapper')+'<strong>'+D('Filmquiz','Filmový kvíz')+'</strong><span class="small">'+D('Filme entdecken und bewerten','Objevovat a hodnotit filmy')+'</span></button><button class="tile" data-action="start" data-value="tv">'+ico('tv')+'<strong>'+D('Serienquiz','Seriálový kvíz')+'</strong><span class="small">'+D('Serien finden und bewerten','Objevovat a hodnotit seriály')+'</span></button></div>'+btn('matchstart',ico('users')+'<span>'+D('Gemeinsam matchen','Společné shody')+'</span>'+ico('chevron'),'button match-tile')+'<div class="section section-title"><h2>'+D('Entdecken','Objevujte')+'</h2>'+btn('tips',D('Alle Tipps ›','Všechny tipy ›'),'linkbutton')+'</div>'+listCard(films[1],'tips','both')}
+// Local browser time and one random daytime greeting per app/document start.
+const greetingHour=new Date().getHours(), greetingVariant=Math.random()<.5?0:1;
+function personalGreeting(hour=greetingHour,variant=greetingVariant){
+  const name=language==='cz'&&profile==='Tereza'?'Terezo':profile;
+  const salutation=hour>=5&&hour<10?D('Guten Morgen','Dobré ráno'):
+    hour>=10&&hour<17?(variant===0?D('Servus','Ahoj'):D('Hi','Čau')):D('Guten Abend','Dobrý večer');
+  return salutation+', '+name+'!';
+}
+function home(){return '<div class="greeting">'+personalGreeting()+'</div><section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><span class="small">Tobi + Tereza</span><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1>'+btn('night',D('Empfehlungen finden','Najít doporučení'),'button primary','play')+'</div></section><div class="section split"><button class="tile" data-action="start" data-value="movie">'+ico('clapper')+'<strong>'+D('Filmquiz','Filmový kvíz')+'</strong><span class="small">'+D('Filme entdecken und bewerten','Objevovat a hodnotit filmy')+'</span></button><button class="tile" data-action="start" data-value="tv">'+ico('tv')+'<strong>'+D('Serienquiz','Seriálový kvíz')+'</strong><span class="small">'+D('Serien finden und bewerten','Objevovat a hodnotit seriály')+'</span></button></div>'+btn('matchstart',ico('users')+'<span>'+D('Gemeinsam matchen','Společné shody')+'</span>'+ico('chevron'),'button match-tile')+'<div class="section section-title"><h2>'+D('Entdecken','Objevujte')+'</h2>'+btn('tips',D('Alle Tipps ›','Všechny tipy ›'),'linkbutton')+'</div>'+listCard(films[1],'tips','both')}
 function quizmenu(){return pageTitle(D('Dein Quiz','Tvůj kvíz'),D('Wähle einen Quizmodus','Vyber režim kvízu'))+'<div class="section">'+seg('qmode',[['solo',D('Alleine','Samostatně')],['pair',D('Zu zweit','Ve dvou')]],quizMode)+'</div><div class="section split"><button class="tile" data-action="start" data-value="movie">'+ico('clapper')+'<strong>'+D('Filme','Filmy')+'</strong><span class="small">'+D('Geschmack bewerten','Hodnocení vkusu')+'</span></button><button class="tile" data-action="start" data-value="tv">'+ico('tv')+'<strong>'+D('Serien','Seriály')+'</strong><span class="small">'+D('Geschmack bewerten','Hodnocení vkusu')+'</span></button></div>'+btn('matchstart',D('Gemeinsam matchen','Společné shody'),'button full outline','users')}
 let roundDeck=null;
 function makeDeck(type){const result=films.filter(f=>type==='all'||f.type===type);for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
