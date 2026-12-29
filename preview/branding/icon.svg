@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8d783"/>
+      <stop offset="1" stop-color="#d8a74e"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="38" fill="#17161d"/>
+  <g transform="translate(48 32)">
+    <path d="M5 43V29c0-11 7-16 17-18L75 2c12-2 17 2 20 13l2 9L5 43Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14 30l9-15 17-3-9 15zM44 25l9-15 17-3-9 15zM74 20l8-14 3 0c5 0 8 4 9 10z" fill="#17161d"/>
+    <path d="M5 43h87v37c0 12-6 18-18 18H23C11 98 5 92 5 80V43Z" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+  <text x="96" y="156" fill="#e5bc66" font-family="Arial, sans-serif" font-weight="700" font-size="21" text-anchor="middle" letter-spacing="0.7">FILM BOX</text>
+</svg>
