@@ -7,18 +7,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FM7brlZ+ZFSUvZUm/FkcPDJodbpyst1/ETWpjA+v01M='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vYFfCu1Ly4vArGKwCFavTpt/QXeJBNiWLX0S8YpU2tw='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="application-name" content="The Film Box">
 <meta name="apple-mobile-web-app-title" content="The Film Box">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest?v=41">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=41">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=41">
 <title>The Film Box</title>
 <style>
 :root{color-scheme:dark;--bg:#11131b;--panel:#20242d;--line:#333845;--gold:#e5bc66;--gold2:#f1ce84;--ink:#f3f4f7;--muted:#aeb5c2;--red:#fa6b6d;--green:#61cb8b;--pink:#ff8f9e;--shadow:0 12px 30px #0005;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}html{background:#090b10}body{margin:0;color:var(--ink);background:var(--bg);min-height:100dvh}button,a,input,select{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:var(--gold)}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}button:disabled{opacity:.42;cursor:default}#app{position:relative;max-width:520px;min-height:100dvh;margin:0 auto;background:var(--bg);box-shadow:0 0 70px #0005}header{padding:calc(12px + env(safe-area-inset-top)) 18px 10px;background:#11131b;position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{border:0;background:none;display:flex;gap:9px;align-items:center;font-size:21px;font-weight:850;letter-spacing:-.7px;padding:0;white-space:nowrap}.brand strong{color:var(--gold2)}.icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;line-height:1}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.brand .icon{color:var(--gold);width:29px;height:29px}.avatar{border:1px solid #e8ca85;border-radius:50%;background:#93703d;color:white;width:39px;height:39px;display:grid;place-items:center;font-weight:750}.avatar.tereza{background:#79506e;border-color:#e3a9d2}.header-right{display:flex;align-items:center;gap:9px}.locale{font-size:12px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--gold2)}
 .notice{padding:5px 16px 9px;font-size:11px;letter-spacing:.025em;color:var(--muted);text-align:center;border-bottom:1px solid #272b35}
-main{padding:18px 17px calc(88px + env(safe-area-inset-bottom));min-height:calc(100dvh - 100px)}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.12;letter-spacing:-.6px}h2{font-size:19px;letter-spacing:-.25px}h3{font-size:16px;line-height:1.22}.sub,.small{color:var(--muted);font-size:13px;line-height:1.45}.small{font-size:12px}.section{margin-top:20px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:680;padding:11px 12px;text-align:center}.button.primary{color:#1b1710;border-color:transparent;background:linear-gradient(135deg,#f3d48b,#dbac51);box-shadow:0 6px 16px #b7833420}.button.outline{border-color:var(--gold);color:var(--gold2);background:transparent}.button.full{width:100%}.button.danger{border-color:#9c4c51;color:var(--red);background:#401c2444}.button.success{border-color:#3e9b64;color:var(--green);background:#183c2b88}.button .icon{width:21px;height:21px}.hero{position:relative;overflow:hidden;border-radius:17px;border:1px solid #444651;background:#18202a;min-height:272px;padding:19px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow)}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.87}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d10151a 0%,#11131b25 26%,#101219ed 88%)}.hero-content{position:relative;z-index:1}.hero h1{font-size:32px;max-width:310px;margin:6px 0 15px;text-shadow:0 2px 8px #0008}.hero .small{color:#e2e4e9}.hero .button{width:100%}.greeting{font-size:22px;font-weight:760;margin-bottom:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{min-height:125px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#272b35,#1b1f28);text-align:left;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}.tile .icon{color:var(--gold);width:32px;height:30px;margin-bottom:4px}.tile strong{font-size:17px}.tile .small{padding-right:10px}.tile:after{content:"›";position:absolute;right:11px;top:48%;font-size:27px;color:var(--muted)}.match-tile{width:100%;margin-top:10px;justify-content:space-between;text-align:left}.match-tile .icon{color:var(--gold)}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0e1119f5;z-index:6;border-top:1px solid #323743;padding:5px 7px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}nav button{background:transparent;border:0;padding:7px 2px 6px;min-width:0;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;color:var(--muted);position:relative}nav button.active{color:var(--gold2);font-weight:700}nav button.active:after{content:"";position:absolute;height:3px;width:40%;bottom:0;left:30%;border-radius:2px;background:var(--gold)}nav .icon{width:23px;height:23px}.seg{display:flex;padding:3px;background:#1a1e27;border:1px solid var(--line);border-radius:10px;gap:3px}.seg button{border:0;background:none;flex:1;min-height:42px;padding:7px 6px;border-radius:8px;font-size:13px;font-weight:650;color:var(--muted)}.seg button.on{background:linear-gradient(135deg,#f2cf80,#dbad56);color:#171410}.quiz-heading{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:center;margin:0 0 12px}.plain{background:transparent;border:0;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;color:var(--ink)}.plain .icon{width:24px;height:24px}.quiz-heading h1{font-size:24px}.progress{height:5px;background:#353a45;border-radius:9px;overflow:hidden;margin:12px 9px}.progress i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .25s}.swipe-deck{text-align:center}.poster{position:relative;width:min(67%,254px);height:clamp(218px,40dvh,350px);margin:8px auto 10px;border-radius:13px;overflow:hidden;border:1px solid #525762;background:radial-gradient(ellipse at 15% 15%,#42586d,#18202d 56%,#131720);box-shadow:0 10px 24px #0005;touch-action:pan-y;user-select:none;transition:transform .16s ease}.poster .fallback-title{position:absolute;inset:auto 10px 20px;color:#edcf91;letter-spacing:.08em;font-weight:850;text-transform:uppercase;font-size:23px;z-index:0}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.poster .tag{position:absolute;z-index:2;left:10px;top:10px;padding:5px 7px;background:#12151ddb;border:1px solid #ffffff24;border-radius:7px;font-size:10px;font-weight:700}.poster.dragging{transition:none}.swipe-hint{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;padding:0 6px;margin-bottom:8px}.swipe-hint span:first-child{color:#f08d90}.swipe-hint span:last-child{color:#8ed8ac}.film-title{font-size:25px;line-height:1.08;margin-bottom:6px;letter-spacing:-.65px}.film-meta{font-size:13px;color:var(--muted);line-height:1.45}.action-row{display:flex;justify-content:center;align-items:start;gap:clamp(5px,2.4vw,14px);margin:14px 0 9px}.act{flex:1;max-width:69px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--muted);font-size:10.5px;line-height:1.2}.act .circle{width:clamp(43px,12.5vw,56px);height:clamp(43px,12.5vw,56px);border:1.6px solid currentColor;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,currentColor 8%,transparent)}.act .icon{width:25px;height:25px}.act.no{color:var(--red)}.act.unknown{color:#c3c6d0}.act.favorite{color:var(--pink)}.act.yes{color:var(--green)}.act.add{color:var(--gold)}.act .label{color:#e6e8ed}.neutral-row{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:12px}.neutral-row .button{min-height:40px;padding:8px 15px;font-size:13px}.linkbutton{border:none;background:none;color:var(--muted);font-size:13px;min-height:42px;padding:8px}.detail-text{line-height:1.5;color:var(--muted);font-size:14px}.cardlist{display:grid;gap:10px;margin-top:14px}.listcard{border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,#242934,#1b1f28);display:flex;min-width:0;overflow:hidden;position:relative;align-items:stretch}.listposter{width:87px;min-height:118px;flex:none;position:relative;background:radial-gradient(ellipse at top,#364250,#161b24)}.listposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.listbody{padding:10px 10px 9px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}.listbody strong{font-size:16px}.listtitle{border:0;background:none;text-align:left;padding:0;color:white;display:flex;justify-content:space-between;gap:4px;align-items:center}.badge{display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:4px;padding:5px 7px;line-height:1.2;border-radius:6px;font-size:11px;font-weight:700;white-space:normal}.badge.green{background:#184931;color:#a6e4bc}.badge.gold{background:#534224;color:#f7d98f}.badge.gray{background:#353b46;color:#c5cad5}.remove{border:0;background:none;color:var(--muted);padding:4px 8px;align-self:start;min-height:36px;font-size:11px}.tools{display:grid;gap:10px;margin-top:12px}.check{display:flex;align-items:center;gap:8px;min-height:35px;font-size:13px;cursor:pointer}.check input{accent-color:var(--gold);width:19px;height:19px}.tool-note{color:var(--muted);font-size:11px;text-align:center}.empty{padding:28px 17px;text-align:center;border:1px dashed #464b59;border-radius:13px;background:#1b1f27;color:var(--muted);display:grid;gap:12px;line-height:1.45}.empty .icon{margin:auto;color:var(--gold);width:33px;height:33px}.profile-box{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px;display:flex;align-items:center;gap:12px}.profile-box .avatar{width:46px;height:46px}.profile-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px}.profile-switch .button{justify-content:flex-start}.profile-switch .button.on{border-color:var(--gold)}.kicker{font-size:12px;font-weight:700;color:var(--gold2);letter-spacing:.04em}.settings{display:grid;gap:9px}.settings .row{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}.settings select{max-width:52%;border:1px solid var(--line);color:var(--ink);background:#171b23;padding:9px;border-radius:8px}.settings .row label{min-width:0}.settings .block{display:block}.statrow{display:grid;grid-template-columns:95px minmax(0,1fr) 22px;gap:9px;align-items:center;font-size:12px;margin:12px 0}.meter{height:9px;border-radius:6px;background:#373d49;overflow:hidden}.meter span{display:block;height:100%;border-radius:6px;background:var(--gold)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 13px;border-radius:30px;background:var(--panel);border:1px solid var(--line);font-size:13px;min-height:40px}.chip.on{background:#544324;border-color:var(--gold);color:var(--gold2)}.details-hero{position:relative;border-radius:13px;min-height:185px;overflow:hidden;background:#262e39;display:flex;align-items:end;padding:14px}.details-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.details-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101219e8,transparent 85%)}.details-hero div{position:relative;z-index:1}.dialog-backdrop{position:fixed;inset:0;background:#000a;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom);backdrop-filter:blur(4px)}.sheet{width:min(100%,520px);padding:20px 19px 24px;background:#222732;border-radius:22px 22px 0 0;border:1px solid #424856;box-shadow:0 -12px 50px #0007;max-height:88dvh;overflow:auto;display:grid;gap:10px}.sheet h2{padding-right:38px}.sheet-head{display:flex;justify-content:space-between;align-items:center}.sheet .button{width:100%}.toast{position:fixed;z-index:20;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#303845;color:#f4f5f7;box-shadow:0 8px 32px #0007;border:1px solid #636c7a;border-radius:12px;padding:12px 17px;width:max-content;max-width:min(90vw,450px);font-size:13px;text-align:center;pointer-events:none}.toast[hidden]{display:none}.credits{padding:16px 0 3px;color:var(--muted);font-size:10.5px;line-height:1.5}.credits img{display:block;max-width:100px;height:auto;margin-bottom:8px}.match-title{text-align:center;font-size:29px;color:var(--gold2);margin:14px 0}.match-pair{display:flex;justify-content:center;gap:10px;align-items:center;margin:12px 0}.big-match{margin:12px 0}.filmnight h2{margin-bottom:8px}.filmnight .section{margin-top:23px}
+main{padding:18px 17px calc(88px + env(safe-area-inset-bottom));min-height:calc(100dvh - 100px)}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.12;letter-spacing:-.6px}h2{font-size:19px;letter-spacing:-.25px}h3{font-size:16px;line-height:1.22}.sub,.small{color:var(--muted);font-size:13px;line-height:1.45}.small{font-size:12px}.section{margin-top:20px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:680;padding:11px 12px;text-align:center}.button.primary{color:#1b1710;border-color:transparent;background:linear-gradient(135deg,#f3d48b,#dbac51);box-shadow:0 6px 16px #b7833420}.button.outline{border-color:var(--gold);color:var(--gold2);background:transparent}.button.full{width:100%}.button.danger{border-color:#9c4c51;color:var(--red);background:#401c2444}.button.success{border-color:#3e9b64;color:var(--green);background:#183c2b88}.button .icon{width:21px;height:21px}.hero{position:relative;overflow:hidden;border-radius:17px;border:1px solid #444651;background:#18202a;min-height:272px;padding:19px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow)}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.87}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d10151a 0%,#11131b25 26%,#101219ed 88%)}.hero-content{position:relative;z-index:1}.hero h1{font-size:32px;max-width:310px;margin:6px 0 15px;text-shadow:0 2px 8px #0008}.hero .small{color:#e2e4e9}.hero .button{width:100%}.greeting{font-size:22px;font-weight:760;margin-bottom:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{min-height:125px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#272b35,#1b1f28);text-align:left;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}.tile .icon{color:var(--gold);width:32px;height:30px;margin-bottom:4px}.tile strong{font-size:17px}.tile .small{padding-right:10px}.tile:after{content:"›";position:absolute;right:11px;top:48%;font-size:27px;color:var(--muted)}.match-tile{width:100%;margin-top:10px;justify-content:space-between;text-align:left}.match-tile .icon{color:var(--gold)}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0e1119f5;z-index:6;border-top:1px solid #323743;padding:5px 7px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}nav button{background:transparent;border:0;padding:7px 2px 6px;min-width:0;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;color:var(--muted);position:relative}nav button.active{color:var(--gold2);font-weight:700}nav button.active:after{content:"";position:absolute;height:3px;width:40%;bottom:0;left:30%;border-radius:2px;background:var(--gold)}nav .icon{width:23px;height:23px}.seg{display:flex;padding:3px;background:#1a1e27;border:1px solid var(--line);border-radius:10px;gap:3px}.seg button{border:0;background:none;flex:1;min-height:42px;padding:7px 6px;border-radius:8px;font-size:13px;font-weight:650;color:var(--muted)}.seg button.on{background:linear-gradient(135deg,#f2cf80,#dbad56);color:#171410}.quiz-heading{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:center;margin:0 0 12px}.plain{background:transparent;border:0;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;color:var(--ink)}.plain .icon{width:24px;height:24px}.quiz-heading h1{font-size:24px}.progress{height:5px;background:#353a45;border-radius:9px;overflow:hidden;margin:12px 9px}.progress i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .25s}.swipe-deck{text-align:center}.poster{position:relative;width:min(67%,254px);height:clamp(218px,40dvh,350px);margin:8px auto 10px;border-radius:13px;overflow:hidden;border:1px solid #525762;background:radial-gradient(ellipse at 15% 15%,#42586d,#18202d 56%,#131720);box-shadow:0 10px 24px #0005;touch-action:pan-y;user-select:none;transition:transform .16s ease}.poster .fallback-title{position:absolute;inset:auto 10px 20px;color:#edcf91;letter-spacing:.08em;font-weight:850;text-transform:uppercase;font-size:23px;z-index:0}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.poster .tag{position:absolute;z-index:2;left:10px;top:10px;padding:5px 7px;background:#12151ddb;border:1px solid #ffffff24;border-radius:7px;font-size:10px;font-weight:700}.poster.dragging{transition:none}.swipe-hint{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;padding:0 6px;margin-bottom:8px}.swipe-hint span:first-child{color:#f08d90}.swipe-hint span:last-child{color:#8ed8ac}.film-title{font-size:25px;line-height:1.08;margin-bottom:6px;letter-spacing:-.65px}.film-meta{font-size:13px;color:var(--muted);line-height:1.45}.action-row{display:flex;justify-content:center;align-items:start;gap:clamp(5px,2.4vw,14px);margin:14px 0 9px}.act{flex:1;max-width:69px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--muted);font-size:10.5px;line-height:1.2}.act .circle{width:clamp(43px,12.5vw,56px);height:clamp(43px,12.5vw,56px);border:1.6px solid currentColor;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,currentColor 8%,transparent)}.act .icon{width:25px;height:25px}.act.no{color:var(--red)}.act.unknown{color:#c3c6d0}.act.favorite{color:var(--pink)}.act.yes{color:var(--green)}.act.add{color:var(--gold)}.act .label{color:#e6e8ed}.neutral-row{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:12px}.neutral-row .button{min-height:40px;padding:8px 15px;font-size:13px}.linkbutton{border:none;background:none;color:var(--muted);font-size:13px;min-height:42px;padding:8px}.detail-text{line-height:1.5;color:var(--muted);font-size:14px}.cardlist{display:grid;gap:10px;margin-top:14px}.listcard{border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,#242934,#1b1f28);display:flex;min-width:0;overflow:hidden;position:relative;align-items:stretch}.listposter{width:87px;min-height:118px;flex:none;position:relative;background:radial-gradient(ellipse at top,#364250,#161b24)}.listposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.listbody{padding:10px 10px 9px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}.listbody strong{font-size:16px}.listtitle{border:0;background:none;text-align:left;padding:0;color:white;display:flex;justify-content:space-between;gap:4px;align-items:center}.badge{display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:4px;padding:5px 7px;line-height:1.2;border-radius:6px;font-size:11px;font-weight:700;white-space:normal}.badge.green{background:#184931;color:#a6e4bc}.badge.gold{background:#534224;color:#f7d98f}.badge.gray{background:#353b46;color:#c5cad5}.remove{border:0;background:none;color:var(--muted);padding:4px 8px;align-self:start;min-height:36px;font-size:11px}.tools{display:grid;gap:10px;margin-top:12px}.check{display:flex;align-items:center;gap:8px;min-height:35px;font-size:13px;cursor:pointer}.check input{accent-color:var(--gold);width:19px;height:19px}.tool-note{color:var(--muted);font-size:11px;text-align:center}.empty{padding:28px 17px;text-align:center;border:1px dashed #464b59;border-radius:13px;background:#1b1f27;color:var(--muted);display:grid;gap:12px;line-height:1.45}.empty .icon{margin:auto;color:var(--gold);width:33px;height:33px}.profile-box{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px;display:flex;align-items:center;gap:12px}.profile-box .avatar{width:46px;height:46px}.profile-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px}.profile-switch .button{justify-content:flex-start}.profile-switch .button.on{border-color:var(--gold)}.kicker{font-size:12px;font-weight:700;color:var(--gold2);letter-spacing:.04em}.settings{display:grid;gap:9px}.settings .row{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}.settings select{max-width:52%;border:1px solid var(--line);color:var(--ink);background:#171b23;padding:9px;border-radius:8px}.settings .row label{min-width:0}.settings .block{display:block}.statrow{display:grid;grid-template-columns:95px minmax(0,1fr) 22px;gap:9px;align-items:center;font-size:12px;margin:12px 0}.meter{height:9px;border-radius:6px;background:#373d49;overflow:hidden}.meter span{display:block;height:100%;border-radius:6px;background:var(--gold)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 13px;border-radius:30px;background:var(--panel);border:1px solid var(--line);font-size:13px;min-height:40px}.chip.on{background:#544324;border-color:var(--gold);color:var(--gold2)}.details-hero{position:relative;border-radius:13px;min-height:185px;overflow:hidden;background:#262e39;display:flex;align-items:end;padding:14px}.details-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.details-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101219e8,transparent 85%)}.details-hero div{position:relative;z-index:1}.dialog-backdrop{position:fixed;inset:0;background:#000a;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom);backdrop-filter:blur(4px)}.sheet{width:min(100%,520px);padding:20px 19px 24px;background:#222732;border-radius:22px 22px 0 0;border:1px solid #424856;box-shadow:0 -12px 50px #0007;max-height:88dvh;overflow:auto;display:grid;gap:10px}.sheet h2{padding-right:38px}.sheet-head{display:flex;justify-content:space-between;align-items:center}.sheet .button{width:100%}.toast{position:fixed;z-index:20;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#303845;color:#f4f5f7;box-shadow:0 8px 32px #0007;border:1px solid #636c7a;border-radius:12px;padding:12px 17px;width:max-content;max-width:min(90vw,450px);font-size:13px;text-align:center;pointer-events:none}.toast[hidden]{display:none}.credits{padding:16px 0 3px;color:var(--muted);font-size:10.5px;line-height:1.5}.credits img{display:block;max-width:100px;height:auto;margin-bottom:8px}.match-title{text-align:center;font-size:29px;color:var(--gold2);margin:14px 0}.match-pair{display:flex;justify-content:center;gap:10px;align-items:center;margin:12px 0}.big-match{margin:12px 0}.filmnight h2{margin-bottom:8px}.filmnight .section{margin-top:23px}
 @media(min-width:700px){body{background:radial-gradient(ellipse at 50% 20%,#2c303b,#0b0c11 68%)}#app{border-inline:1px solid #292d38}main{padding-top:20px}.poster{height:min(38vh,354px)}}
 @media(max-height:700px){.poster{height:clamp(185px,36vh,255px);width:min(62%,225px)}.quiz-heading{margin-bottom:3px}.progress{margin:8px}.action-row{margin:10px 0 6px}.neutral-row{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -117,47 +117,15 @@ h1,h2,h3,.greeting,.film-title,.quiz-heading strong,.match-title,.tile strong,.b
 .sync-status{position:relative;cursor:pointer}
 .sync-status::after{content:"";position:absolute;inset:-9px 0}
 
-/* The Film Box · Katalog */
-.lib{min-width:0}
-.lib>.seg,.lib>details,.lib-search,.shelves{margin-top:12px}
-.lib .small,.lib-note{line-height:1.55;overflow-wrap:anywhere}
 .lib-note{margin:8px 0 12px}
-.lib-search{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:8px}
-.lib input:not([type=checkbox]),.lib select{width:100%;min-width:0;max-width:100%;display:block;background:#191d26;border:1px solid #494d5c;color:#faf8f3;padding:11px 10px;border-radius:11px;min-height:46px;font:inherit;font-size:16px}
-.lib input::placeholder{color:#b9becc}
-.lib .button{padding:9px}
-.lib .person{justify-content:space-between;text-align:left;margin:10px 0}
-.person small,.lib-card small{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-weight:400}
-.lib details{background:#1b202b;border-radius:13px;border:1px solid var(--line);padding:0 12px 0}
-.lib details[open]{padding-bottom:12px}
-.lib summary{cursor:pointer;min-height:46px;color:var(--gold2);padding:12px 0}
-.lib summary span{float:right;max-width:80%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-.lib-fields{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:9px;margin:12px 0}
-.lib-fields label,.lib details>label{min-width:0;display:block;font-size:14px}
-.lib details .check{display:flex;margin:9px 0 12px;min-height:44px}
-.lib-fields input,.lib select{margin-top:5px}
 .multi{margin-top:12px;gap:8px}
 .multi .chip{min-height:44px;line-height:1.2;padding:8px 13px;font-size:14px}
 .multi .chip.on{background:#f0ca7a;color:#18171b;border-color:#f0ca7a;font-weight:600}
-.shelves .multi{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px 0 5px;scrollbar-width:thin}
-.shelves .chip{flex-shrink:0}
-.lib .section-title{margin:18px 0 13px}
-.lib .section-title h2{overflow-wrap:anywhere}
-.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px}
-.lib-card{display:block;min-width:0;text-align:left;background:none;border:0;padding:0;align-self:start}
-.lib-card strong{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font-weight:500;line-height:1.3;font-size:14px}
-.lib-art{aspect-ratio:2/3;background:#232834;border-radius:10px;display:grid;place-items:center;overflow:hidden;position:relative;margin:0 0 7px;box-shadow:0 4px 13px #0005}
-.lib-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.lib-art i{position:absolute;right:5px;top:5px;background:#13151cf5;color:var(--gold2);border:1px solid #e6bf74;border-radius:50%;font:600 14px/24px sans-serif;text-align:center;width:26px;height:26px}
 .no-art{color:var(--gold);opacity:.7}.poster>.no-art{display:none}
 .quiz-go{margin:16px 0 0;position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#12141e 82%,transparent);padding:12px 0 10px;z-index:3}
 .quiz-go p{text-align:center;margin:4px 0 9px}
-#main .lib-card:focus-visible,.multi button:focus-visible,.lib summary:focus-visible{outline:2px solid #f7d189;outline-offset:2px}
-.lib-grid img[hidden]{display:none}
-@media(min-width:480px){.lib-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:365px){.lib-grid{gap:15px 7px}.lib-card strong{font-size:13px}.lib-card small,nav button{font-size:10px}.multi .chip{font-size:13px;padding:8px 10px}}
-
-
+.multi button:focus-visible{outline:2px solid #f7d189;outline-offset:2px}
+.primary-home-status{font-size:13px;color:var(--muted)}
 </style>
 <!-- Font license
 Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
@@ -606,15 +574,15 @@ const photo=(f,size='w500',cls='')=>!f.poster?'<span class="no-art" aria-hidden=
 const back=(f,cls)=>f.back?'<img class="'+cls+'" src="'+image+'w780/'+f.back+'" alt="" draggable="false">':photo(f,'w500',cls);
 const currentPrefs=()=>prefs[profile];
 function provider(f,p=profile){return f[prefs[p].region].filter(x=>prefs[p].subs.includes(x))}
-function available(f,scope){return scope==='both'?provider(f,'Tobi').length>0||provider(f,'Tereza').length>0:provider(f,profile).length>0}
-function providerBadge(f,scope){if(f.streamKnown===false)return '<span class="badge gray">'+D('Streaming nicht geprüft','Dostupnost neověřena')+'</span>';const p=scope==='both'?[...new Set([...provider(f,'Tobi'),...provider(f,'Tereza')])]:provider(f);return p.length?'<span class="badge green">✓ '+D('Test-Abo','Test. předplatné')+' · '+p.join(', ')+'</span>':'<span class="badge gray">'+D('Kein passendes Test-Abo','Bez odpovídajícího test. předplatného')+'</span>'}
+function available(f,scope){return scope==='both'&&!cloud.active()?provider(f,'Tobi').length>0||provider(f,'Tereza').length>0:provider(f,profile).length>0}
+function providerBadge(f,scope){if(f.streamKnown===false)return '<span class="badge gray">'+D('Streaming nicht geprüft','Dostupnost neověřena')+'</span>';const p=scope==='both'&&!cloud.active()?[...new Set([...provider(f,'Tobi'),...provider(f,'Tereza')])]:provider(f);return p.length?'<span class="badge green">✓ '+D('Test-Abo','Test. předplatné')+' · '+p.join(', ')+'</span>':'<span class="badge gray">'+D('Kein passendes Test-Abo','Bez odpovídajícího test. předplatného')+'</span>'}
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2300)}
 function show(p,scroll=true){page=p;modalType='';sheetFilm=null;render();if(scroll) window.scrollTo({top:0,behavior:'instant'})}
 function pageTitle(t,sub=''){return '<h1>'+t+'</h1>'+(sub?'<p class="sub" style="margin-top:6px">'+sub+'</p>':'')}
 // Both surfaces use the original clapper silhouette, without its dark image background.
 function brandMark(){return '<span class="brand-mark" aria-hidden="true"></span>'}
 function renderHeader(){$('#head').innerHTML='<button data-action="home" class="brand" aria-label="The Film Box Home">'+brandMark()+'<span>The Film <strong>Box</strong></span></button><div class="header-right">'+btn('lang',language==='de'?'DE / CZ':'CZ / DE','locale')+'<button data-action="profile" class="plain" aria-label="'+D('Profil','Profil')+' '+profile+'">'+avatar(profile)+'</button></div>';$('#notice').innerHTML=cloud.active()?cloud.notice():(previewStorageIssue?D('Speicherproblem · Änderungen nur in dieser Sitzung','Problém úložiště · změny jen v této relaci'):D('Vorschau · lokal auf diesem Gerät gespeichert','Náhled · uloženo místně v tomto zařízení'))+(memberPreview?' '+btn('end-test-profile',D('Testansicht beenden','Ukončit testovací náhled'),'test-return'):'')+' '+cloud.notice();document.documentElement.lang=language==='cz'?'cs':'de'}
-function renderNav(){const active=['moviequiz','match','quizmenu','setup','matchdone'].includes(page)?'quizmenu':page==='night'?'home':page==='detail'?prevPage:page;$('#nav').innerHTML=[['home','home',D('Home','Domů')],['quizmenu','quiz',D('Quiz','Kvíz')],['tips','bulb',D('Tipps','Tipy')],['watch','bookmark','Watchlist'],['library','search',D('Bibliothek','Knihovna')]].map(([p,i,t])=>btn(p,t,active===p?'active':'',i,active===p?'aria-current="page"':'')).join('')}
+function renderNav(){const active=['moviequiz','match','quizmenu','setup','matchdone'].includes(page)?'quizmenu':page==='night'?'home':page==='detail'?prevPage:page;$('#nav').innerHTML=[['home','home',D('Home','Domů')],['quizmenu','quiz',D('Quiz','Kvíz')],['tips','bulb',D('Tipps','Tipy')],['watch','bookmark','Watchlist']].map(([p,i,t])=>btn(p,t,active===p?'active':'',i,active===p?'aria-current="page"':'')).join('')}
 // Local browser time and one random daytime greeting per app/document start.
 const greetingHour=new Date().getHours(), greetingVariant=Math.random()<.5?0:1;
 function personalGreeting(hour=greetingHour,variant=greetingVariant){
@@ -623,7 +591,7 @@ function personalGreeting(hour=greetingHour,variant=greetingVariant){
     hour>=10&&hour<17?(variant===0?D('Servus','Ahoj'):D('Hi','Čau')):D('Guten Abend','Dobrý večer');
   return salutation+', '+name+'!';
 }
-function home(){return '<div class="greeting">'+personalGreeting()+'</div><section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><span class="small">' + (cloud.active()?D('Für dich','Pro tebe'):'Tobi + Tereza')+'</span><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1>'+btn('night',D('Empfehlungen finden','Najít doporučení'),'button primary','play')+'</div></section><div class="section split"><button class="tile" data-action="setup" data-value="movie">'+ico('clapper')+'<strong>'+D('Filmquiz','Filmový kvíz')+'</strong><span class="small">'+D('Filme entdecken und bewerten','Objevovat a hodnotit filmy')+'</span></button><button class="tile" data-action="setup" data-value="tv">'+ico('tv')+'<strong>'+D('Serienquiz','Seriálový kvíz')+'</strong><span class="small">'+D('Serien finden und bewerten','Objevovat a hodnotit seriály')+'</span></button></div>'+btn('library',ico('search')+'<span>'+D('Filme & Serien suchen','Hledat filmy a seriály')+'</span>'+ico('chevron'),'button match-tile')+'<div class="section section-title"><h2>'+D('Entdecken','Objevujte')+'</h2>'+btn('tips',D('Alle Tipps ›','Všechny tipy ›'),'linkbutton')+'</div>'+listCard(films[1],'tips',cloud.active()?'mine':'both')}
+function home(){return '<div class="greeting">'+personalGreeting()+'</div><section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><span class="small">' + (cloud.active()?D('Für dich','Pro tebe'):'Tobi + Tereza')+'</span><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1>'+btn('night',D('Empfehlungen finden','Najít doporučení'),'button primary','play')+'</div></section><div class="section split"><button class="tile" data-action="setup" data-value="movie">'+ico('clapper')+'<strong>'+D('Filmquiz','Filmový kvíz')+'</strong><span class="small">'+D('Filme entdecken und bewerten','Objevovat a hodnotit filmy')+'</span></button><button class="tile" data-action="setup" data-value="tv">'+ico('tv')+'<strong>'+D('Serienquiz','Seriálový kvíz')+'</strong><span class="small">'+D('Serien finden und bewerten','Objevovat a hodnotit seriály')+'</span></button></div>'+'<div class="section section-title"><h2>'+D('Entdecken','Objevujte')+'</h2>'+btn('tips',D('Alle Tipps ›','Všechny tipy ›'),'linkbutton')+'</div>'+listCard(films[1],'tips',cloud.active()?'mine':'both')}
 function quizmenu(){return catalog.setup()}
 let roundDeck=null;
 function makeDeck(type){const result=films.filter(f=>type==='all'||f.type===type);for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
@@ -682,7 +650,7 @@ function adminProfiles(){
  return '<div class="section"><h2>'+D('Benutzerverwaltung','Správa uživatelů')+'</h2><div class="profile-users"><div class="profile-user-row">'+avatar('Tobi')+'<div class="profile-user-copy">Tobi<span class="small">'+D('Administrator','Správce')+'</span></div>'+ico('user')+'</div><div class="profile-user-row">'+avatar('Tereza')+'<div class="profile-user-copy">Tereza<span class="small">'+D('Benutzerin','Uživatelka')+'</span></div>'+btn('selectprofile',D('Testansicht','Náhled'),'profile-preview-link','','data-value="Tereza" aria-label="'+D('Tereza-Testansicht öffnen','Otevřít náhled Terezy')+'"')+'</div></div></div>';
 }
 function settingProfile(){const p=currentPrefs();const counts=['favorite','yes','neutral','no','unseen','forgot'].map(v=>Object.values(ratings[profile]).filter(x=>x===v).length);const max=Math.max(1,...counts);return pageTitle(D('Mein Profil','Můj profil'))+'<div class="profile-person">'+avatar(profile)+'<div class="profile-person-copy"><span>'+profile+'</span><small>'+(profile==='Tobi'?D('Administrator','Správce'):D('Benutzerin','Uživatelka'))+'</small></div></div>'+btn('avatar-open','<span>'+D('Avatar ändern','Změnit avatar')+'</span>'+ico('chevron'),'button outline full avatar-edit','user')+cloud.panel()+adminProfiles()+'<div class="section"><h2>'+D('Einstellungen','Nastavení')+'</h2><div class="settings" style="margin-top:10px"><div class="row"><label for="pref-lang">'+D('Sprache','Jazyk')+'</label><select id="pref-lang" data-change="lang"><option value="de" '+(language==='de'?'selected':'')+'>Deutsch</option><option value="cz" '+(language==='cz'?'selected':'')+'>Čeština</option></select></div><div class="row"><label for="pref-region">'+D('Streamingland','Země streamování')+'</label><select id="pref-region" data-change="region"><option value="DE" '+(p.region==='DE'?'selected':'')+'>Deutschland</option><option value="CZ" '+(p.region==='CZ'?'selected':'')+'>Česko</option></select></div><div class="row block"><strong>'+D('Meine Abos & Dienste','Moje předplatné a služby')+'</strong>'+subscriptionValues.map(x=>'<label class="check"><input type="checkbox" data-change="subs" value="'+x+'" '+(p.subs.includes(x)?'checked':'')+'>'+x+'</label>').join('')+'</div></div></div><div class="section"><h2>'+D('Geschmacksprofil','Profil vkusu')+'</h2>'+[D('Favoriten','Oblíbené'),D('Gut','Dobré'),D('War okay','Ušlo to'),D('Nein','Ne'),D('Ungesehen','Neviděno'),D('Keine Erinnerung','Nevzpomíná si')].map((s,i)=>'<div class="statrow"><span>'+s+'</span><div class="meter"><span style="width:'+100*counts[i]/max+'%;background:'+(['#ff8f9e','#61cb8b','#e5bc66','#fa6b6d','#868b9a','#868b9a'][i])+'"></span></div><strong>'+counts[i]+'</strong></div>').join('')+'<p class="small">'+(cloud.active()?D('Deine Bewertungen','Tvoje hodnocení'):D('Bewertungen auf diesem Gerät. Noch keine Synchronisierung.','Hodnocení v tomto zařízení. Zatím bez synchronizace.'))+'</p></div>'+ (!cloud.active()&&profile==='Tobi'&&!memberPreview?btn('reset',D('Vorschau zurücksetzen','Obnovit náhled'),'button full section'):'')+credits()}
-function credits(){return '<div class="credits">The Film Box · 0.40 · <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB"></a>Film- und Serienbilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. '+D('Bibliothek mit TMDB. Anbieterfilter über JustWatch via TMDB. Watchlist mit Testdaten. Basiskatalog mit historische TMDB-Metadaten (2021/2023), lokalisierte Titel und eigene Kurztexte. Aktuelle Staffelzahlen neuer Serien nicht geprüft.','Knihovna TMDB. Filtry služeb od JustWatch přes TMDB. Seznam s testovacími daty. Základní katalog: historická metadata TMDB (2021/2023), lokalizované názvy a vlastní stručné popisy. Aktuální počty řad nových seriálů neověřeny.')+' <a href="https://glin.github.io/reactable/articles/popular-movies/popular-movies.html" target="_blank" rel="noopener noreferrer">reactable / TMDB</a> · <a href="https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB Movies Dataset</a> · <a href="https://www.kaggle.com/datasets/asaniczka/full-tmdb-tv-shows-dataset-2023-150k-shows" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB TV Shows Dataset</a> (ODC-BY; <a href="https://github.com/mariimao/csc316-project" target="_blank" rel="noopener noreferrer">2023 export</a>). '+D('Poster werden von TMDB geladen; bei fehlendem Bild bleibt der Titel sichtbar.','Plakáty se načítají z TMDB; při chybě zůstane název viditelný.')+'</div>'}
+function credits(){return '<div class="credits">The Film Box · 0.41 · <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB"></a>Film- und Serienbilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. '+D('Film- und Seriendaten von TMDB. Anbieterfilter über JustWatch via TMDB. Watchlist mit Testdaten. Basiskatalog mit historische TMDB-Metadaten (2021/2023), lokalisierte Titel und eigene Kurztexte. Aktuelle Staffelzahlen neuer Serien nicht geprüft.','Data z TMDB. Filtry služeb od JustWatch přes TMDB. Seznam s testovacími daty. Základní katalog: historická metadata TMDB (2021/2023), lokalizované názvy a vlastní stručné popisy. Aktuální počty řad nových seriálů neověřeny.')+' <a href="https://glin.github.io/reactable/articles/popular-movies/popular-movies.html" target="_blank" rel="noopener noreferrer">reactable / TMDB</a> · <a href="https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB Movies Dataset</a> · <a href="https://www.kaggle.com/datasets/asaniczka/full-tmdb-tv-shows-dataset-2023-150k-shows" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB TV Shows Dataset</a> (ODC-BY; <a href="https://github.com/mariimao/csc316-project" target="_blank" rel="noopener noreferrer">2023 export</a>). '+D('Poster werden von TMDB geladen; bei fehlendem Bild bleibt der Titel sichtbar.','Plakáty se načítají z TMDB; při chybě zůstane název viditelný.')+'</div>'}
 function nightPage(){return catalog.nightView()}
 function matchDone(){const f=find(matchFilm);return '<div style="text-align:center"><h1 class="match-title">'+D('Ein Match!','Shoda!')+'</h1><p class="sub">'+D('Tobi + Tereza möchten diesen Titel sehen.','Tobi + Tereza chtějí tento titul vidět.')+'</p><div class="match-pair">'+avatar('Tobi')+'<span>+</span>'+avatar('Tereza')+'</div>'+poster(f)+'<h2>'+title(f)+'</h2><p class="small">'+meta(f)+'</p><p class="badge green big-match">✓ '+D('Gemeinsame Watchlist gespeichert','Uloženo do společného seznamu')+'</p>'+btn('matchwatch',D('Zur gemeinsamen Watchlist','Do společného seznamu'),'button primary full','bookmark')+btn('continueMatch',D('Weiter matchen','Pokračovat ve shodách'),'button outline full section')+'</div>'}
 function renderModal(){const m=$('#modal');if(!modalType){m.innerHTML='';return}const f=sheetFilm;let titleText='',body='';
@@ -691,7 +659,7 @@ if(modalType==='add'){titleText=D('Auf welche Watchlist?','Do kterého seznamu?'
 if(modalType==='avatar'){titleText=D('Avatar auswählen','Vybrat avatar')+' · '+avatarOwner;body=avatarChoices()}
 if(modalType==='reset'){titleText=D('Vorschau zurücksetzen?','Obnovit náhled?');body='<p class="sub">'+D('Alle lokal gespeicherten Testbewertungen, Interessen und Watchlists beider Profile werden geleert. Echte Daten werden nicht berührt.','Místní zkušební hodnocení, zájmy a seznamy obou profilů budou vymazány. Skutečná data zůstanou beze změny.')+'</p>'+btn('resetdo',D('Zurücksetzen','Obnovit'),'button danger full')}
 m.innerHTML='<div class="dialog-backdrop" data-action="dismissoutside"><section class="sheet'+(modalType==='avatar'?' avatar-sheet':'')+'" role="dialog" aria-modal="true" aria-label="'+titleText+'"><div class="sheet-head"><h2>'+titleText+'</h2>'+btn('close','','plain','x','aria-label="'+D('Schließen','Zavřít')+'"')+'</div>'+body+'</section></div>'}
-function render(){renderHeader();renderNav();const views={home,quizmenu,setup:quizmenu,library:catalog.view,moviequiz:()=>quiz(false),match:()=>quiz(true),watch,tips,detail,profile:settingProfile,night:nightPage,matchdone:matchDone};$('#main').innerHTML=views[page]();renderModal();document.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>im.hidden=true,{once:true}));wireSwipe();catalog.after()}
+function render(){renderHeader();renderNav();const views={home,quizmenu,setup:quizmenu,moviequiz:()=>quiz(false),match:()=>quiz(true),watch,tips,detail,profile:settingProfile,night:nightPage,matchdone:matchDone};$('#main').innerHTML=views[page]();renderModal();document.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>im.hidden=true,{once:true}));wireSwipe();catalog.after()}
 function start(type,isMatch=false){quizType=type;roundDeck=isMatch?makeDeck(type):catalog.begin(type);turn=profile;history=[];skipped.clear();show(isMatch?'match':'moviequiz')}
 function record(value,isMatch){if(cloud.blocked())return;const f=nextFilm(isMatch);if(!f)return;const p=activePerson(),data=isMatch?interests:ratings;data[p][f.id]=value;history.push({p,id:f.id,isMatch,turn,value,matched:false});modalType='';sheetFilm=null;
 if(!cloud.active()&&isMatch&&value==='yes'&&interests[people.find(x=>x!==p)][f.id]==='yes'){let was=lists.both.has(f.id);lists.both.add(f.id);history[history.length-1].matched=!was;matchFilm=f.id;turn=people.find(x=>x!==p);persistLocalData();show('matchdone');return}
@@ -740,10 +708,9 @@ case 'continueMatch':show('match');break;
 case 'reset':if(profile==='Tobi'&&!memberPreview){modalType='reset';renderModal()}break;
 case 'resetdo':if(profile!=='Tobi'||memberPreview||modalType!=='reset')break;people.forEach(p=>{ratings[p]={};interests[p]={};lists[p].clear()});lists.both.clear();history=[];skipped.clear();modalType='';persistLocalData();render();toast(localSaveMessage('Testdaten zurückgesetzt','Testovací data obnovena'));break;
 }});
-document.addEventListener('change',e=>{const f=e.target,k=f.dataset.change;if(cloud.blocked()||catalog.change(f)||!k)return;switch(k){case 'onlySubs':onlySubs=f.checked;break;case 'tipsOnly':tipsOnly=f.checked;break;case 'nightSubs':night.subs=f.checked;break;case 'lang':language=f.value;currentPrefs().language=language;break;case 'region':currentPrefs().region=f.value;break;case 'subs':{const s=currentPrefs().subs;if(f.checked&&!s.includes(f.value))s.push(f.value);else if(!f.checked)currentPrefs().subs=s.filter(v=>v!==f.value);break}}if(['lang','region','subs'].includes(k))persistLocalData();render()});
+document.addEventListener('change',e=>{const f=e.target,k=f.dataset.change;if(cloud.blocked()||!k)return;switch(k){case 'onlySubs':onlySubs=f.checked;break;case 'tipsOnly':tipsOnly=f.checked;break;case 'nightSubs':night.subs=f.checked;break;case 'lang':language=f.value;currentPrefs().language=language;break;case 'region':currentPrefs().region=f.value;break;case 'subs':{const s=currentPrefs().subs;if(f.checked&&!s.includes(f.value))s.push(f.value);else if(!f.checked)currentPrefs().subs=s.filter(v=>v!==f.value);break}}if(['lang','region','subs'].includes(k))persistLocalData();render()});
 document.addEventListener('keydown',e=>{
 if(cloud.blocked())return;
-if(e.key==='Enter'&&e.target?.id==='lib-query'){e.preventDefault();catalog.handle('lib-submit');return}
 if(e.key==='Escape'&&modalType){if(modalType==='avatar'){closeAvatarPicker();return}modalType='';renderModal();return}
 if(modalType==='avatar'&&e.key==='Tab'){
  const controls=[...document.querySelectorAll('#modal .avatar-sheet button:not([disabled])')];
@@ -760,7 +727,7 @@ function finishFilmBoxSplash(){
   const splash=$('#film-box-splash'),app=$('#app');
   if(!splash||splash.hidden)return;
   splash.hidden=true;
-  if(app)app.inert=false;
+  if(app)app.inert=modalType==='avatar';
   document.body.classList.remove('film-box-loading');
 }
 function beginFilmBoxSplash(){
@@ -773,11 +740,18 @@ function beginFilmBoxSplash(){
   });
   setTimeout(finishFilmBoxSplash,3100);
 }
-// Device sessions share the existing origin. Only verified Tobi may open the cloud cache.
+// Device sessions share the existing origin. Choose an isolated cache only after the server authenticates this device.
 // The original preview and its two profile records remain separate and untouched.
 const cloud=(()=>{
  const endpoint='https://script.google.com/macros/s/AKfycbwjkGE8WKphMCsOYOC9gNPO7vsFtu1GtRfc3eMhZpf4jCG4N9bFtRDks015xvHywSM4/exec';
- const sessionKey='filmquiz.auth.session.v1', cacheKey='the-film-box.sync.user_001.v1';
+ const sessionKey='filmquiz.auth.session.v1',hint='the-film-box.quick.v1';
+ const accountNames={user_001:'Tobi',user_002:'Tereza'};
+ let owner='',cacheKey='',personalEntry=false;
+ function identify(data){
+  check(data&&own(accountNames,data.id)&&typeof data.deviceId==='string'&&/^[a-f0-9]{16}$/.test(data.deviceId));
+  owner=data.id;cacheKey='the-film-box.sync.'+owner+'.v1';
+  profile=accountNames[owner];
+ }
  const kinds={r:'ratings',i:'matches',a:'profiles',p:'watchlists',s:'watchlists'};
  const link='./zugang.html?profil=';
  const keys=o=>Object.keys(o), own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -817,25 +791,25 @@ const cloud=(()=>{
  }
  function flat(includeAvatar){
   const values={};
-  if(includeAvatar)values.a=avatarPrefs.Tobi;
-  for(const [prefix,obj] of [['r',ratings.Tobi],['i',interests.Tobi]])
+  if(includeAvatar)values.a=avatarPrefs[profile];
+  for(const [prefix,obj] of [['r',ratings[profile]],['i',interests[profile]]])
    for(const [id,v] of Object.entries(obj))values[prefix+':'+id.replace('/',':')]=v;
-  for(const [prefix,set] of [['p',lists.Tobi],['s',lists.both]])
+  for(const [prefix,set] of [['p',lists[profile]],['s',lists.both]])
    for(const id of set)values[prefix+':'+id.replace('/',':')]=true;
   validateMap(values);
   return values;
  }
  function project(){
-  ratings.Tobi={};interests.Tobi={};lists.Tobi.clear();lists.both.clear();
-  avatarPrefs.Tobi=state.local.a||avatarDefaults.Tobi;
+  ratings[profile]={};interests[profile]={};lists[profile].clear();lists.both.clear();
+  avatarPrefs[profile]=state.local.a||avatarDefaults[profile];
   for(const [k,v] of Object.entries(state.local)){
    const id=media(k);
-   if(k[0]==='r')ratings.Tobi[id]=v;
-   if(k[0]==='i')interests.Tobi[id]=v;
-   if(k[0]==='p')lists.Tobi.add(id);
+   if(k[0]==='r')ratings[profile][id]=v;
+   if(k[0]==='i')interests[profile][id]=v;
+   if(k[0]==='p')lists[profile].add(id);
    if(k[0]==='s')lists.both.add(id);
   }
-  history=history.filter(h=>(h.isMatch?interests:ratings).Tobi[h.id]===h.value);
+  history=history.filter(h=>(h.isMatch?interests:ratings)[profile][h.id]===h.value);
  }
  function journal(){
   try{
@@ -846,20 +820,30 @@ const cloud=(()=>{
    issue='storage';previewDirty=true;return false;
   }
  }
- function prepare(){
-  let hasAvatar=false;
-  try{
-   const a=JSON.parse(localStorage.getItem(avatarKey));
-   hasAvatar=avatarKnown(a?.Tobi);
-   if(a?.Tobi&&!hasAvatar)importError=true;
-  }catch(_){importError=true}
-  if(previewStorageIssue)importError=true;
-  legacy=flat(hasAvatar);
+ function prepare(snapshot){
+  identify(snapshot);
+  const admin=owner==='user_001';
+  if(admin){
+   let hasAvatar=false;
+   try{
+    const a=JSON.parse(localStorage.getItem(avatarKey));
+    hasAvatar=avatarKnown(a?.Tobi);
+    if(a?.Tobi&&!hasAvatar)importError=true;
+   }catch(_){importError=true}
+   if(previewStorageIssue)importError=true;
+   legacy=flat(hasAvatar);
+  }else{
+   // A previous local demo belongs to this browser, not necessarily to Tereza.
+   legacy={};importError=false;
+   prefs.Tereza={language:snapshot.language==='de'?'de':'cz',region:snapshot.region==='CZ'?'CZ':'DE',subs:[]};
+  }
   raw=localStorage.getItem(cacheKey);
-  let next={version:1,base:{},local:{},blocked:{},imported:null,flight:null,pref:prefs.Tobi};
+  let next={version:1,base:{},local:{},blocked:{},imported:null,flight:null,owner,pref:prefs[profile]};
   if(raw!==null){
    try{next=JSON.parse(raw)}catch(_){throw Error('DATA_INVALID')}
    check(isObject(next)&&next.version===1&&isObject(next.blocked));
+   check(next.owner===owner||(owner==='user_001'&&!own(next,'owner')));
+   next.owner=owner;
    validateMap(next.base);validateMap(next.local);
    if(next.imported!==null)validateMap(next.imported);
    for(const k of keys(next.blocked))check(own(next.base,k)||own(next.local,k));
@@ -874,15 +858,17 @@ const cloud=(()=>{
    check(q&&['de','cz'].includes(q.language)&&['DE','CZ'].includes(q.region)&&Array.isArray(q.subs)&&q.subs.every(x=>subscriptionValues.includes(x)));
   }
   state=next;
-  prefs.Tobi=state.pref;language=prefs.Tobi.language;
-  ratings.Tereza={};interests.Tereza={};lists.Tereza.clear();avatarPrefs.Tereza=avatarDefaults.Tereza;
-  previewStorageIssue='';tipsTab='mine';watchTab='mine';quizMode='solo';turn=profile='Tobi';
+  prefs[profile]=state.pref;language=state.pref.language;
+  const other=admin?'Tereza':'Tobi';
+  ratings[other]={};interests[other]={};lists[other].clear();avatarPrefs[other]=avatarDefaults[other];
+  previewStorageIssue='';tipsTab='mine';watchTab='mine';quizMode='solo';turn=profile;
+  memberPreview=false;
  }
  const fields=(...maps)=>[...new Set(maps.flatMap(keys))];
  const changed=()=>fields(state.local,state.base).filter(k=>state.local[k]!==state.base[k]);
  const pending=()=>changed().filter(k=>!own(state.blocked,k));
  function reconcile(server){
-  check(server?.id==='user_001');
+  check(server?.id===owner&&(!state.device||!last||server.deviceId===state.device));
   validateMap(server.values);
   for(const kind of Object.values(kinds))check(Number.isSafeInteger(server.revisions?.[kind])&&server.revisions[kind]>=0);
   // A reply may be lost after a successful write. Retain edits made while it was in flight.
@@ -897,6 +883,7 @@ const cloud=(()=>{
    else if(remote!==old)blocked[k]=true;
   }
   state.catalog=server.catalog===1?1:0;state.device=server.deviceId;
+  try{localStorage.setItem(hint,state.catalog===1?state.device:'')}catch(_){}
   state.base=server.values;state.rev=server.revisions;state.flight=null;
   project();last=Date.now();
  }
@@ -941,7 +928,7 @@ const cloud=(()=>{
    modalType='';sheetFilm=null;
    toast(D('Quiz aktualisiert. Bitte Titel prüfen.','Kvíz aktualizován. Zkontroluj titul.'));
   }
-  if(!modalType&&(full||page==='profile')&&page!=='library')render();else {renderHeader();if(page==='library'&&full)catalog.refreshGrid()}
+  if(!modalType&&(full||page==='profile'))render();else renderHeader()
  }
  async function sync(pull=true){
   if(!active()||busy||previewDirty)return;
@@ -963,7 +950,7 @@ const cloud=(()=>{
     try{
      const reply=await request({action:'sync.patch',kind,revision,changes});
      if(stopped)return;
-     check(reply?.id==='user_001'&&reply.revision===revision+1);
+     check(reply?.id===owner&&reply.revision===revision+1);
      for(const [k,,v] of changes)put(state.base,k,v);
      state.rev[kind]=reply.revision;state.flight=null;last=Date.now();
      if(!journal())return;
@@ -990,7 +977,7 @@ const cloud=(()=>{
   return '<a class="sync-link" href="'+link+who+'">'+caption+'</a>';
  }
  function notice(){
-  if(active())return btn('profile','Tobi · '+status(),'sync-status');
+  if(active())return btn('profile',profile+' · '+status(),'sync-status');
   if(waiting)return accountLink(D('Tobi · Sync noch nicht aktiv','Tobi · synchronizace zatím není aktivní'));
   return localMode?btn('sync-return',D('Lokal · Zurück zum Profil','Místně · Zpět na profil'),'sync-status'):
     accountLink(D('Anmelden','Přihlásit se'),profile.toLowerCase());
@@ -1023,8 +1010,9 @@ const cloud=(()=>{
    D('Bewertungen, Avatar, Interessen und beide Watchlists. Sprache und Abos bleiben auf diesem Gerät.','Hodnocení, avatar, zájmy a oba seznamy. Jazyk a předplatné zůstávají na zařízení.');
   return html+box(D('Synchronisierung','Synchronizace'),'<p class="small">'+msg+'</p>'+
     action('sync-now',busy?D('Wird abgeglichen …','Synchronizuji …'):D('Jetzt abgleichen','Synchronizovat'),!busy,true)+
-    accountLink(D('Geräte verwalten oder abmelden','Zařízení a odhlášení'))+
-    action('sync-demo',D('Lokale Testansicht · Zu zweit','Místní test · Ve dvou'),ready&&!changed().length&&!state.flight));
+    accountLink(owner==='user_001'?D('Geräte verwalten oder abmelden','Zařízení a odhlášení'):D('Mein Gerät und Abmeldung','Moje zařízení a odhlášení'),profile.toLowerCase())+
+    (owner==='user_001'?
+    action('sync-demo',D('Lokale Testansicht · Zu zweit','Místní test · Ve dvou'),ready&&!changed().length&&!state.flight):''));
  }
  function handle(a,id){
   if(a==='sync-return'){location.replace('./');return true}
@@ -1034,19 +1022,19 @@ const cloud=(()=>{
    case 'sync-import':migrate();break;
    case 'sync-later':show('home');break;
    case 'sync-here':case 'sync-there':resolve(id,a==='sync-here');break;
-   case 'sync-demo':if(!busy&&!previewDirty&&!changed().length&&!state.flight)location.assign('./?lokal=1');break;
+   case 'sync-demo':if(owner==='user_001'&&!busy&&!previewDirty&&!changed().length&&!state.flight)location.assign('./?lokal=1');break;
    case 'matchstart':case 'selectprofile':case 'end-test-profile':case 'reset':case 'resetdo':case 'qmode':case 'turn':break;
    default:return false;
   }
   return true;
  }
- function gate(message,who='tobi',allowLocal=false){
+ function gate(message,who=personalEntry||owner==='user_002'?'tereza':'tobi',allowLocal=false){
   $('#head').innerHTML='<div class="brand">'+brandMark()+'The Film Box</div>';
   $('#notice').innerHTML='';$('#nav').innerHTML='';$('#modal').innerHTML='';
   $('#app').inert=false;
   $('#main').innerHTML='<section class="sync-box" role="status"><h2>'+D('Mein Profil','Můj profil')+'</h2><p>'+message+'</p>'+
     (booting?'':accountLink(D('Persönlicher Zugang','Osobní přístup'),who)+
-    '<a class="sync-link" href="./">'+D('Erneut versuchen','Zkusit znovu')+'</a>'+
+    '<a class="sync-link" href="' + (who==='tereza'?'./tereza.html':'./') + '">'+D('Erneut versuchen','Zkusit znovu')+'</a>'+
     (allowLocal?'<a class="sync-link" href="./?lokal=1">'+D('Lokale Vorschau','Místní náhled')+'</a>':''))+'</section>';
  }
  function lock(){
@@ -1057,26 +1045,33 @@ const cloud=(()=>{
   localMode=true;booting=false;render();
  }
  async function startSession(){
+  personalEntry=typeof location!=='undefined'&&new URLSearchParams(location.search).get('profil')==='tereza';
   token=session();
-  if(!token){render();return}
+  if(personalEntry)language='cz';
+  if(!token){if(personalEntry){location.replace('./zugang.html?profil=tereza');return}render();return}
   booting=true;
   catalog.skeleton();
-  const demo=new URLSearchParams(location.search).get('lokal')==='1';
+  const demo=!personalEntry&&new URLSearchParams(location.search).get('lokal')==='1';
   try{
    let snapshot;
    if(!demo){
     try{
-     let cached;
-     try{cached=JSON.parse(localStorage.getItem(cacheKey))}catch(_){}
-     if(cached?.catalog===1&&cached.device&&cached.rev){
+     let lastDevice;
+     try{lastDevice=localStorage.getItem(hint)}catch(_){}
+     if(lastDevice){
       let fast;
       try{fast=await request({action:'sync.open'})}catch(e){if(e.message!=='ACTION_NOT_ALLOWED')throw e}
-      if(fast?.id==='user_001'&&fast.deviceId===cached.device&&fast.catalog===1){
-       prepare();
-       if(state.device!==fast.deviceId)throw Error('DATA_INVALID');
-       project();booting=false;
-       if(keys(state.blocked).length)page='profile';
-       render();await sync(true);return;
+      if(fast&&fast.deviceId===lastDevice&&fast.catalog===1&&(!personalEntry||fast.id==='user_002')){
+       identify(fast);
+       let cached;
+       try{cached=JSON.parse(localStorage.getItem(cacheKey))}catch(_){}
+       if(cached?.device===fast.deviceId&&cached.rev&&cached.catalog===1){
+        prepare(fast);
+        if(state.device!==fast.deviceId)throw Error('DATA_INVALID');
+        project();booting=false;
+        if(keys(state.blocked).length)page='profile';
+        render();await sync(true);return;
+       }
       }
      }
      snapshot=await request({action:'sync.read'})
@@ -1085,23 +1080,27 @@ const cloud=(()=>{
    }
    if(!snapshot){
     const me=await request({action:'auth.me'});
-    if(me?.profile?.id==='user_001'){waiting=!demo;local();return}
+    if(!personalEntry&&me?.profile?.id==='user_001'){waiting=!demo;local();return}
     if(me?.profile?.id==='user_002'){
      booting=false;language='cz';
-     gate('Terezo, jsi přihlášená. Synchronizace je zatím dostupná pouze pro Tobiho.','tereza');
+     gate('Terezo, jsi přihlášená. Synchronizace zatím není dostupná. Zkus to později.','tereza');
      return;
     }
     throw Error('UNAUTHORIZED');
    }
-   check(snapshot.id==='user_001');
-   prepare();reconcile(snapshot);booting=false;
+   if(personalEntry&&snapshot.id!=='user_002'){
+    booting=false;gate('Na tomto zařízení je přihlášen jiný profil.','tereza');return;
+   }
+   prepare(snapshot);reconcile(snapshot);booting=false;
    if(page==='home'&&(importNeeded()||importError||keys(state.blocked).length))page='profile';
-   journal();render();if(pending().length)schedule();
+   const firstChoice=owner==='user_002'&&!state.local.a&&!state.avatarOffered;
+   if(firstChoice){state.avatarOffered=true;page='profile'}
+   journal();render();if(firstChoice)openAvatarPicker();if(pending().length)schedule();
   }catch(e){
    if(e.message==='UNAUTHORIZED'){lock();return}
    stopped=true;booting=false;state=null;
    gate(e.message==='DATA_INVALID'?D('Speicher prüfen. Keine Daten überschrieben.','Zkontroluj úložiště. Nic nebylo přepsáno.'):
-    D('Profil konnte nicht geladen werden. Bitte Verbindung prüfen.','Profil nelze načíst. Zkontroluj připojení.'),'tobi',true);
+    D('Profil konnte nicht geladen werden. Bitte Verbindung prüfen.','Profil nelze načíst. Zkontroluj připojení.'),personalEntry||owner==='user_002'?'tereza':'tobi',!personalEntry&&owner!=='user_002');
   }
  }
  function resume(force=false){
@@ -1131,9 +1130,9 @@ const cloud=(()=>{
  return {startSession,active,save,notice,panel,handle,online,catalogRequest,pending:()=>booting,blocked:()=>booting||stopped||page==='locked'};
 })();
 
-// Library, discovery and quiz. Never send local ratings, profile names or lists to TMDB.
+// Discover and replenish directly in the quiz and suggestions. Never send local ratings, profile names or lists to TMDB.
 const catalog=(()=>{
- const seed=films.length, staticIds=new Set(films.map(f=>f.id));
+ const staticIds=new Set(films.map(f=>f.id));
  const genresTable=[
   [28,'Action','Akční'],[27,'Horror','Horor'],[35,'Komödie','Komedie'],[53,'Thriller','Thriller'],
   [80,'Krimi','Krimi'],[18,'Drama','Drama'],[12,'Abenteuer','Dobrodružné'],[9648,'Mystery','Mysteriózní'],
@@ -1163,8 +1162,6 @@ const catalog=(()=>{
  }
  const gchips=(key,a,t='all')=>chips(key,forType(t).map(([v,d,c])=>[v,D(d,c)]),a);
  const values=(a,t)=>a.filter(id=>forType(t).some(row=>row[0]===id));
- const source=()=>cloud.online()?D('TMDB · Filme und Serien','TMDB · Filmy a seriály'):
-  seed+D(' Titel auf diesem Gerät · TMDB noch nicht aktiv',' titulů v zařízení · TMDB zatím není aktivní');
  const locale=()=>({lang:language==='cz'?'cs-CZ':'de-DE',region:currentPrefs().region});
  const list=(mode,type,page,extra={})=>({op:'list',...locale(),mode,type,page,text:'',actor:0,genres:[],from:0,to:0,minutes:0,providers:[],offer:'',...extra});
  const idOK=id=>typeof id==='string'&&/^(movie|tv)\/[1-9]\d{0,10}$/.test(id);
@@ -1172,7 +1169,7 @@ const catalog=(()=>{
  const num=x=>Number.isSafeInteger(x)&&x>0&&x<=10000?x:0;
  const metadata=new Map(), hydrated=new Set(),details=new Map();
  let restored='',lastLocale='';
- const cacheName=()=> 'the-film-box.cards.40.'+language;
+ const cacheName=()=> 'the-film-box.cards.40.'+(profile==='Tobi'?'':'tereza.')+language;
  function absorb(row,lang=language){
   if(!idOK(row?.id)||typeof row.title!=='string'||!row.title.trim()||!Array.isArray(row.g))return null;
   let f=find(row.id);
@@ -1190,7 +1187,7 @@ const catalog=(()=>{
  function remember(){
   if(!cloud.active())return;
   try{
-   const relevant=f=>!staticIds.has(f.id)&&(lists.Tobi.has(f.id)||lists.both.has(f.id)||ratings.Tobi[f.id]);
+   const relevant=f=>!staticIds.has(f.id)&&(lists[profile].has(f.id)||lists.both.has(f.id)||ratings[profile][f.id]);
    const rows=films.filter(relevant).map(f=>metadata.get(language+f.id)).filter(Boolean);
    localStorage.setItem(cacheName(),JSON.stringify(rows.slice(-550)));
   }catch(_){} // Metadata is optional. Profile data uses the sync journal.
@@ -1260,21 +1257,21 @@ const catalog=(()=>{
     (r?btn('lib-rate',D('Bewertung entfernen','Odstranit hodnocení'),'linkbutton','','data-value="clear"'):'')+
     (lists[profile].has(f.id)||lists.both.has(f.id)?note('✓ '+D('Auf der Watchlist','V seznamu')):''));
  }
- const quizSources=['popular','world','popular','gems','popular','cs','wild','de','popular','new'];
+ const quizSources=['popular','world','new','gems','popular','cs','archive','de','wild','popular'];
  let chosen=[],moods=[],nightGenres=[],sessionRound=null;
  const moodNames=()=>[['fun',D('Zum Lachen','Pro zasmání'),[35,16]],['suspense',D('Spannend','Napínavé'),[53,9648,80]],['dark',D('Düster','Temné'),[27,53,80]],['deep',D('Tiefgründig','Hluboké'),[18,36,99]],['adventure',D('Abenteuerlich','Dobrodružné'),[28,12,878,14]],['heart',D('Fürs Herz','Pro srdce'),[10749,10751,18]]];
  function skeleton(){
   $('#head').innerHTML='<button data-action="home" class="brand">'+brandMark()+'The Film <strong>Box</strong></button>';
   $('#notice').innerHTML='<span role="status">'+D('Verbinde …','Připojuji …')+'</span>';
   $('#nav').innerHTML='';
-  $('#main').innerHTML=page==='quizmenu'||page==='setup'?setup():page==='library'?view():
-   '<section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1></div></section><div class="split section">'+types().slice(0,2).map(([v,t])=>btn('setup',t,'button outline',v==='tv'?'tv':'clapper','data-value="'+v+'"')).join('')+'</div>'+btn('library',D('Bibliothek','Knihovna'),'button full section','search');
+  $('#main').innerHTML=page==='quizmenu'||page==='setup'?setup():
+   '<section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1></div></section><div class="split section">'+types().slice(0,2).map(([v,t])=>btn('setup',t,'button outline',v==='tv'?'tv':'clapper','data-value="'+v+'"')).join('')+'</div>';
  }
  function early(a,v){
   if(a==='setup'){quizType=v;chosen=[];page='setup'}
   else if(a==='qgenre')chosen=toggle(chosen,v===''?'':+v);
   else if(a==='qtype'){quizType=v;chosen=values(chosen,v)}
-  else if(a==='home'||a==='library')page=a;
+  else if(a==='home')page=a;
   else return;
   skeleton();
  }
@@ -1333,11 +1330,17 @@ const catalog=(()=>{
   if(!hasMore()||r.load||(!force&&(r.error||r.tried>=3||r.n&&left.length>5&&done<r.until)))return;
   r.load=true;r.error=false;
   const mode=quizSources[r.n%quizSources.length],lang=language;
+  const cursor='the-film-box.discovery.41.'+profile+'.'+r.type+'.'+r.chosen.slice().sort().join('-')+'.'+mode;
+  let nextPage=r.pages[mode];
+  if(!nextPage)try{const p=Number(localStorage.getItem(cursor));if(Number.isInteger(p)&&p>0&&p<=(r.type==='all'?1000:500))nextPage=p}catch(_){}
+  nextPage=nextPage||1;
   let added=0;
   try{
-   const data=await cloud.catalogRequest(list(mode,r.type,r.pages[mode]||1,{genres:expanded(r.chosen)}));
-   if(!cloud.active()||sessionRound!==r)return;
-   r.pages[mode]=(r.pages[mode]||1)+1;r.n++;r.until=done+18;
+   const data=await cloud.catalogRequest(list(mode,r.type,nextPage,{genres:expanded(r.chosen)}));
+   if(!cloud.active()||sessionRound!==r||page!=='moviequiz')return;
+   r.pages[mode]=nextPage+1;
+   try{localStorage.setItem(cursor,String(data.more?r.pages[mode]:1))}catch(_){}
+   r.n++;r.until=done+18;
    const batch=[];
    for(const row of data.items){
     const f=absorb(row,lang);
@@ -1355,14 +1358,16 @@ const catalog=(()=>{
     }
     roundDeck.push(...together,...tail.slice(20));added=batch.length;r.tried=0;
    }else r.tried++;
-   if(!data.more)r.pages[mode]=-1;
+   if(!data.more)r.pages[mode]=nextPage===1?-1:1;
    let skip=0;
    while(skip<quizSources.length&&r.pages[quizSources[r.n%quizSources.length]]===-1){r.n++;skip++}
    if(skip===quizSources.length)r.more=false;
   }catch(_){r.error=true}
   finally{r.load=false}
   if(page!=='moviequiz'||sessionRound!==r||!cloud.active())return;
-  if(!added&&!r.error&&r.tried<3&&r.more&&!nextFilm(false)){replenish(true);return}
+  if(!added&&!r.error&&r.tried<3&&r.more){replenish(true);return}
+  if(r.error&&nextFilm(false))toast(D('TMDB nicht erreichbar. Die Runde geht mit geladenen Titeln weiter.','TMDB není dostupná. Pokračujeme s načtenými tituly.'));
+  if(added&&!r.reported){r.reported=true;toast(D('TMDB · '+added+(added===1?' neuer Titel':' neue Titel'),'TMDB · nově načtené tituly · '+added))}
   if(!$('#swipe-card')&&!modalType)render();
   else if(added){
    const count=$('#main .quiz-heading .sub'),bar=$('#main .progress i');
@@ -1417,111 +1422,7 @@ const catalog=(()=>{
  }
 
 
- const defaults=()=>({type:'all',kind:'search',text:'',mode:'popular',genres:[],from:'',to:'',minutes:0,providers:[],offer:'',hide:false,actor:0,who:''});
- let lib=defaults(),results=[],persons=[],busy=false,more=false,n=0,seq=0,error='',loaded=false,open=false,scroll=0;
- const shelves=()=>[['popular',D('Beliebt','Populární')],['new',D('Neu','Nové')],['soon',D('Demnächst','Již brzy')],['de',D('Deutsch','Německy')],['cs',D('Tschechisch','Česky')],['world',D('International','Ze světa')],['gems',D('Geheimtipps','Skryté perly')]];
- const modes=()=>[['search',D('Titel','Názvy')],['people',D('Schauspieler','Herci')]];
- const field=(k,t,opts)=>'<label>'+t+'<select data-lib="'+k+'">'+opts.map(([v,x])=>'<option value="'+v+'" '+(String(lib[k])===String(v)?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
- const year=(k,t)=>'<label>'+t+'<input type="text" inputmode="numeric" maxlength="4" placeholder="–" id="lib-'+k+'" value="'+esc(lib[k])+'"></label>';
- const localFilter=f=>fits(f,lib.type,lib.genres)&&(!+lib.from||f.year>=+lib.from)&&(!+lib.to||f.year&&f.year<=+lib.to)&&
-  (!lib.minutes||f.minutes&&f.minutes<=lib.minutes);
- const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- function localRows(){
-  const q=lib.mode==='search'?norm(esc(lib.text.trim())):'';
-  return films.filter(f=>localFilter(f)&&(!q||[f.de,f.cz,f.original||''].some(x=>norm(x).includes(q))));
- }
- function clearRows(){
-  results=[];persons=[];error='';n=0;seq++;busy=false;more=false;loaded=false;
- }
- function view(){
-  if(cloud.pending())return pageTitle(D('Bibliothek','Knihovna'))+note(D('Anmeldung läuft …','Přihlašování …'))+btn('home',D('Zurück','Zpět'),'button full');
-  const online=cloud.online();
-  const summary=[lib.genres.length?lib.genres.length+D(' Genres',' žánrů'):'',lib.from||lib.to?[lib.from||'…',lib.to||'…'].join('–'):'',lib.minutes?lib.minutes+' min':'',lib.providers.length?lib.providers.length+D(' Dienste',' služeb'):'',lib.hide?D('Unbewertet','Bez hodnocení'):''].filter(Boolean).join(' · ');
-  return '<div class="lib">'+pageTitle(D('Bibliothek','Knihovna'),source())+
-   (online?seg('lib-kind',modes(),lib.kind):'')+
-   '<div class="lib-search"><input type="search" enterkeyhint="search" id="lib-query" maxlength="90" autocomplete="off" aria-label="'+D('Suche','Hledat')+'" placeholder="'+(lib.kind==='people'?D('Name eingeben','Zadej jméno'):D('Film oder Serie suchen','Hledat film nebo seriál'))+'" value="'+esc(lib.text)+'">'+
-    btn('lib-submit','','button primary','search','aria-label="'+D('Suchen','Vyhledat')+'"')+'</div>'+
-   (online?'<div class="shelves">'+chips('lib-mode',shelves(),[lib.mode],null)+'</div>':'')+
-   seg('lib-type',types(),lib.type)+
-   '<details id="lib-options" '+(open?'open':'')+'><summary>'+D('Filter','Filtry')+' <span class="small">'+summary+'</span></summary>'+
-    gchips('lib-genre',lib.genres,lib.type)+
-    '<div class="lib-fields">'+year('from',D('Jahr von','Rok od'))+year('to',D('Bis','Do'))+field('minutes',D('Laufzeit','Délka'),[[0,D('Alle','Vše')],...[60,90,120,150,180].map(t=>[t,'≤ '+t+' min'])])+'</div>'+
-    (online?field('offer',D('Angebot','Nabídka')+' · '+currentPrefs().region,[['',D('Alle Angebote','Všechny možnosti')],['flatrate',D('Im Abo','Předplatné')],['free',D('Kostenlos','Zdarma')],['ads',D('Mit Werbung','S reklamou')],['rent',D('Leihen','Půjčit')],['buy',D('Kaufen','Koupit')]])+
-      chips('lib-provider',subscriptionValues.map(t=>[t,t]),lib.providers,D('Alle Dienste','Všechny služby'))+
-      btn('lib-subs',D('Meine Abos übernehmen','Použít moje předplatné'),'linkbutton')+
-      note(D('Laufzeit und Anbieter gelten beim Stöbern. Die Titel- und Personensuche unterstützt sie nicht.','Délka a služby platí pro procházení, nikoli při hledání názvu či osoby.')):'')+
-    '<label class="check"><input type="checkbox" data-lib="hide" '+(lib.hide?'checked':'')+'>'+D('Bewertete ausblenden','Skrýt hodnocené')+'</label>'+
-    '<div class="split">'+btn('lib-reset',D('Zurücksetzen','Zrušit filtry'),'button outline')+btn('lib-submit',D('Übernehmen','Použít'),'button primary')+'</div></details>'+
-    (online?note(D('Anbieterfilter von JustWatch über TMDB','Filtry poskytovatelů od JustWatch přes TMDB')):'')+
-    '<div id="lib-output" aria-live="polite">'+grid()+'</div></div>';
- }
- function grid(){
-  const online=cloud.online(),people=lib.mode==='people';
-  const fallback=!online||error==='offline'&&!people&&['search','popular'].includes(lib.mode)&&!lib.providers.length&&!lib.offer;
-  const rows=(fallback?localRows():results).filter(f=>!lib.hide||!ratings[profile][f.id]);
-  const name=lib.mode==='cast'?esc(lib.who):[...shelves(),...modes()].find(x=>x[0]===lib.mode)?.[1];
-  const msg={year:D('Bitte gültige Jahre von 1870 bis 2200 eingeben.','Zadej platné roky od 1870 do 2200.'),empty:D('Bitte einen Namen eingeben.','Zadej prosím jméno.'),provider:D('Für diese Region ist der Dienst bei TMDB nicht zugeordnet.','Služba není pro tuto oblast v TMDB přiřazena.'),offline:D('TMDB nicht erreichbar.','TMDB není dostupná.'),limit:D('TMDB braucht eine kurze Pause. Bitte in einer Minute erneut versuchen.','Zkus to prosím znovu za minutu.')};
-  const text=error?note(msg[error]+(fallback&&online?D(' Lokale Treffer bleiben sichtbar.',' Místní výsledky zůstávají viditelné.') :'')):'';
-  const heading='<div class="section-title"><h2>'+(online?name:D('Alle Titel','Všechny tituly'))+'</h2>'+((lib.mode==='cast')?btn('lib-person-back',D('Personen','Osoby'),'linkbutton'):'')+'</div>';
-  if(['year','empty'].includes(error))return text;
-  const items=people?persons.map(x=>btn('lib-person','<span>'+esc(x.name)+'<small>'+x.known.map(esc).join(' · ')+'</small></span>'+ico('chevron'),'button full person','','data-value="'+x.id+'"')).join(''):
-    '<div class="lib-grid">'+rows.map(f=>'<button class="lib-card" data-action="detail" data-id="'+f.id+'"><span class="lib-art">'+photo(f,'w185')+(ratings[profile][f.id]?'<i>✓</i>':'')+'</span><strong>'+title(f)+'</strong><small>'+[f.type==='movie'?'Film':D('Serie','Seriál'),f.year].filter(Boolean).join(' · ')+'</small></button>').join('')+'</div>';
-  const none=!busy&&!error&&loaded&&!(people?persons:rows).length;
-  return heading+text+items+(none?note(D('Keine Treffer mit diesen Filtern.','S těmito filtry nejsou žádné výsledky.')):'')+
-   (busy?note(D('Titel werden geladen …','Načítání …')):more||error?btn('lib-more',error?D('Erneut versuchen','Zkusit znovu'):D('Mehr anzeigen','Načíst další'),'button full outline section','refresh'):'');
- }
- function refreshGrid(){
-  const out=$('#lib-output');
-  if(page==='library'&&out){out.innerHTML=grid();out.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>im.hidden=true,{once:true}))}
- }
- function readInputs(){
-  if(page!=='library')return;
-  for(const key of ['query','from','to']){
-   const node=$('#lib-'+key);if(node)lib[key==='query'?'text':key]=node.value.slice(0,key==='query'?90:4);
-  }
-  open=$('#lib-options')?.open??open;
- }
- async function load(append=false){
-  if(append&&busy)return;
-  if(!append)clearRows();
-  const ver=seq,lang=language;
-  loaded=true;
-  if([lib.from,lib.to].some(x=>x&&(!/^\d{4}$/.test(x)||+x<1870||+x>2200))||(lib.from&&lib.to&&+lib.from>+lib.to)){error='year';open=true;render();return}
-  if(!cloud.online()){render();return}
-  if(lib.mode==='people'&&!lib.text.trim()){error='empty';render();return}
-  const simple=['people','cast','search'].includes(lib.mode);
-  const q=list(lib.mode,lib.type,n+1,{text:['people','search'].includes(lib.mode)?lib.text.trim():'',genres:expanded(lib.genres),from:+lib.from,to:+lib.to,actor:lib.mode==='cast'?lib.actor:0,
-   ...(!simple?{minutes:lib.minutes,offer:lib.offer,providers:lib.providers}:{})});
-  busy=true;error='';if(!append)render();else refreshGrid();
-  try{
-   const response=await cloud.catalogRequest(q);
-   if(seq!==ver||!cloud.active())return;
-   if(q.mode==='people'){
-    for(const p of response.people)if(Number.isSafeInteger(p.id)&&!persons.some(x=>x.id===p.id))persons.push(p);
-   }else{
-    const seen=new Set(results.map(f=>f.id));
-    for(const row of response.items){
-     const f=absorb(row,lang);
-     if(!f||seen.has(f.id))continue;
-     f.source=q.mode;f.upcoming=q.mode==='soon'||f.year>new Date().getFullYear();
-     results.push(f);seen.add(f.id);
-    }
-   }
-   more=!!response.more;n++;
-  }catch(e){if(seq===ver)error=e.message==='NO_PROVIDERS'?'provider':e.message==='CATALOG_BUSY'?'limit':'offline'}
-  finally{if(seq===ver){busy=false;refreshGrid()}}
- }
- function submit(){
-  if(lib.text.trim())lib.mode=lib.mode==='cast'&&lib.text===lib.who?'cast':lib.kind;
-  else if(['cast','search','people'].includes(lib.mode))lib.mode='popular';
-  if(cloud.online()&&['cast','search','people'].includes(lib.mode)&&(lib.minutes||lib.providers.length||lib.offer)){
-   lib.minutes=0;lib.providers=[];lib.offer='';
-   toast(D('Suche ohne Laufzeit- und Anbieterfilter','Hledání bez filtru délky a poskytovatelů'));
-  }
-  open=false;load();
- }
  function handle(a,v,id){
-  if(page==='library'&&!['lib-more','detail'].includes(a))readInputs();
   switch(a){
    case 'setup':quizType=v;chosen=[];show('setup');break;
    case 'qtype':quizType=v;chosen=values(chosen,v);render();break;
@@ -1530,21 +1431,6 @@ const catalog=(()=>{
    case 'nighttype':night.type=v;nightGenres=values(nightGenres,v);render();break;
    case 'ngenre':nightGenres=toggle(nightGenres,v===''?'':+v);render();break;
    case 'mood':moods=toggle(moods,v);render();break;
-   case 'library':show('library');break;
-   case 'lib-kind':lib.kind=v;lib.text='';if(['search','people','cast'].includes(lib.mode)){lib.mode='popular';clearRows()}render();$('#lib-query')?.focus();break;
-   case 'lib-mode':lib.text='';lib.kind='search';lib.mode=v;open=false;load();break;
-   case 'lib-type':lib.type=v;lib.genres=values(lib.genres,v);submit();break;
-   case 'lib-genre':lib.genres=toggle(lib.genres,v===''?'':+v);open=true;render();break;
-   case 'lib-provider':lib.providers=toggle(lib.providers,v);open=true;render();break;
-   case 'lib-subs':lib.providers=currentPrefs().subs.slice();lib.offer='flatrate';open=true;render();break;
-   case 'lib-submit':submit();break;
-   case 'lib-more':load(true);break;
-   case 'lib-person':{
-    const p=persons.find(x=>x.id===+v);if(!p)break;
-    lib.actor=p.id;lib.who=p.name;lib.text=p.name.slice(0,90);lib.who=lib.text;lib.mode='cast';load();break;
-   }
-   case 'lib-person-back':lib.mode='people';lib.text=lib.who.slice(0,90);load();break;
-   case 'lib-reset':lib=defaults();open=false;load();break;
    case 'lib-retry-cards':hydrated.clear();hydrationBudget=24;hydrate();break;
    case 'lib-detail-retry':details.delete(detailKey());render();break;
    case 'lib-rate':
@@ -1554,33 +1440,23 @@ const catalog=(()=>{
     persistLocalData();render();toast(v==='clear'?localSaveMessage('Bewertung entfernt','Hodnocení odstraněno'):localSaveMessage('Bewertung gespeichert','Hodnocení uloženo'));break;
    case 'detail':
     if(!find(id))return true;
-    if(page==='library')scroll=window.scrollY||0;
     return false;
-   case 'backdetail':if(prevPage!=='library')return false;show('library',false);window.scrollTo(0,scroll);break;
    case 'watch':case 'watchtab':hydrationBudget=24;return false;
    case 'tips':case 'nightgo':tipReq='';tipSet.clear();hydrationBudget=24;return false;
    default:return false;
   }
   return true;
  }
- function change(f){
-  if(!f.dataset.lib)return false;
-  readInputs();
-  if(f.dataset.lib==='hide')lib.hide=f.checked;
-  if(f.dataset.lib==='offer')lib.offer=f.value;
-  if(f.dataset.lib==='minutes')lib.minutes=+f.value;
-  return true;
- }
  function after(){
   const key=language+currentPrefs().region+profile+String(cloud.online());
-  if(key!==lastLocale){lastLocale=key;clearRows();tipReq='';tipSet.clear();restore()}
-  if(page==='library'&&!loaded)load();
+  if(key!==lastLocale){lastLocale=key;tipReq='';tipSet.clear();restore()}
+
   if(page==='moviequiz')replenish();
   if(page==='detail')expand();
   if(['watch','tips'].includes(page))hydrate();
   if(page==='tips')refreshTips();
  }
- return {setup,view,nightView,ranked,tipNote,ratePanel,facts,missing,watchNote,handle,change,begin,hasMore,end,after,refreshGrid,early,skeleton,remember};
+ return {setup,nightView,ranked,tipNote,ratePanel,facts,missing,watchNote,handle,begin,hasMore,end,after,early,skeleton,remember};
 })();
 
 
