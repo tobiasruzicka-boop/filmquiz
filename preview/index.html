@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BPkfXJWp/xtqj+WFbDNL76+p22SQ2fD+8MzGUyczizE='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+FdTxIBZawSJCAR/5RFFe8UjuMYTs4HZOdpVq+mUQe8='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="application-name" content="The Film Box">
 <meta name="apple-mobile-web-app-title" content="The Film Box">
 <link rel="manifest" href="./manifest.webmanifest?v=42">
@@ -746,7 +746,8 @@ function beginFilmBoxSplash(){
 // Device sessions share the existing origin. Choose an isolated cache only after the server authenticates this device.
 // The original preview and its two profile records remain separate and untouched.
 const cloud=(()=>{
- const endpoint='https://script.google.com/macros/s/AKfycbwjkGE8WKphMCsOYOC9gNPO7vsFtu1GtRfc3eMhZpf4jCG4N9bFtRDks015xvHywSM4/exec';
+ const endpoint='https://script.google.com/macros/s/AKfycbxovoy7D-Oky-cxHEFg_jZNgkmz8q1uOvvnUDYlbHQLeDnhwTxSYidg7uN3BZPcnAkV/exec';
+ const previousEndpoint='https://script.google.com/macros/s/AKfycbwjkGE8WKphMCsOYOC9gNPO7vsFtu1GtRfc3eMhZpf4jCG4N9bFtRDks015xvHywSM4/exec';
  const sessionKey='filmquiz.auth.session.v1',hint='the-film-box.quick.v1';
  const accountNames={user_001:'Tobi',user_002:'Tereza'};
  let owner='',cacheKey='',personalEntry=false,profileDirectory=[];
@@ -768,7 +769,7 @@ const cloud=(()=>{
  function session(){
   try{
    const s=JSON.parse(localStorage.getItem(sessionKey));
-   return s?.version===1&&s.endpoint===endpoint&&typeof s.token==='string'&&/^[a-f0-9]{64}$/.test(s.token)?s.token:'';
+   return s?.version===1&&(s.endpoint===endpoint||s.endpoint===previousEndpoint)&&typeof s.token==='string'&&/^[a-f0-9]{64}$/.test(s.token)?s.token:'';
   }catch(_){return ''}
  }
  async function request(body){
