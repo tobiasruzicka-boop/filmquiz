@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-70HmlzaFUGjZImEdoCxCBTrF3a8XwJ7ytrRyMhrRqG8='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ilOE8ywRSVrlVtAz3LKJ9W6ha1+NBGVt7FvAyCgITt8='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="application-name" content="The Film Box">
 <meta name="apple-mobile-web-app-title" content="The Film Box">
 <link rel="manifest" href="./manifest.webmanifest?v=42">
@@ -145,6 +145,67 @@ h1,h2,h3,.greeting,.film-title,.quiz-heading strong,.match-title,.tile strong,.b
 .tools .lib-note{margin:0}
 .tools .lib-note+.lib-note{margin-top:6px}
 .tools .linkbutton{min-height:40px}
+/* Filmabend 0.45 */
+.original-name,.local-name{display:block;overflow-wrap:anywhere;line-height:1.21;min-width:0}
+.local-name{font-size:.84em;color:var(--muted);font-weight:400;margin-top:.17em;letter-spacing:normal}
+.film-title .local-name,.details-hero .local-name,.night-hero .local-name{font-size:clamp(15px,.74em,20px);color:#e2e5eb}
+.listtitle>strong,.details-hero>div{min-width:0;max-width:100%}
+.night-edit,.night-main,.night-why{background:none;border:0;text-align:left;width:100%;color:inherit;min-width:0;padding:0}
+.night-edit,.night-country,.night-fit,.night-heading,.night-faces,.night-saved{display:flex;align-items:center;gap:8px}
+.night-edit{justify-content:space-between;font-size:14px;min-height:48px;color:var(--muted);padding:3px 4px;gap:5px}
+.night-edit span:last-child,.night-why,.night-state{color:var(--gold2)}
+.night-edit span:last-child{flex:none}
+.night-heading{margin:0 0 15px}
+.night-heading h1{flex:1;font-size:clamp(20px,5.6vw,27px)}
+.night-heading .plain{width:34px}
+.night-card,.night-privacy{background:var(--panel);border-radius:15px;overflow:hidden;border:1px solid var(--line);margin:0 0 11px}
+.night-main{display:block;position:relative}
+.night-hero{position:relative;display:flex;align-items:end;isolation:isolate;min-height:clamp(165px,48vw,249px);padding:58px 15px 13px;background:linear-gradient(130deg,#28384a,#3f3345)}
+.night-hero .night-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 32%;border-radius:0}
+.night-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0c1422 15%,#0b0c14b8 64%,#0b0c14f5);z-index:-1}
+.night-hero strong{font-size:clamp(21px,6vw,28px);text-shadow:0 1px 5px #000;max-width:100%}
+.night-hero .no-art{display:none}
+.night-saved{position:absolute;top:12px;left:12px;background:#0e1520ed;color:var(--gold2);padding:6px 12px;border-radius:20px;font-size:12px;max-width:90%}
+.night-saved .icon{width:15px;height:15px}
+.night-meta,.night-availability{display:block;font-size:13px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
+.night-availability{font-size:14px;color:#e3dee0}
+.night-availability.included{color:#8ce4b5}
+.first .night-meta,.first .night-availability{padding:0 15px;margin-top:8px}
+.night-fit{border-top:1px solid var(--line);margin:8px 15px 0;padding-top:10px;font-size:15px}
+.night-faces{gap:0;flex:none}
+.night-faces .avatar{width:27px;height:27px}
+.night-faces .avatar+.avatar{margin-left:-6px}
+.night-why{display:block;padding:7px 15px;min-height:44px;font-size:14px}
+.night-reason{font-size:14px;color:#d9dce6;padding:0 15px 15px;line-height:1.5}
+.night-reason p+p{margin-top:7px}
+.night-more{font-size:20px;margin:17px 0 11px}
+.alt .night-main{display:flex;gap:11px;align-items:center;padding-right:8px}
+.alt .night-main>.icon{flex:none;width:17px}
+.night-item{flex:1;min-width:0;padding:9px 0 2px}
+.night-item strong{font-size:16px}
+.night-item .night-meta,.night-item .night-availability{font-size:12px}
+.night-poster{position:relative;width:65px;flex:none;min-height:87px;align-self:stretch}
+.night-poster img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+.alt .night-why{border-top:1px solid var(--line);min-height:42px}
+.alt .night-reason{padding-top:5px}
+.night-privacy{padding:17px;line-height:1.5;margin:16px 0}
+.night-privacy>*+*{margin-top:12px}
+.night-privacy .linkbutton{min-height:42px}
+.night-country{flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+.night-country select{color:var(--gold2);background:var(--panel);font-size:14px;min-height:42px;padding:4px 8px;max-width:100%;border:1px solid var(--line);border-radius:10px}
+.filmnight .check{min-height:44px;margin:5px 0}
+.filmnight .chip,.filmnight .seg button{min-height:42px}
+.filmnight .section{margin-top:17px}
+.night-services{margin-bottom:13px}
+.night-loading{margin-top:20px;text-align:center;color:var(--gold2)}
+@media(max-width:355px){.night-edit{font-size:12px}.filmnight .seg button{padding:5px 2px;font-size:12px}.night-heading{gap:4px}.night-item strong{font-size:15px}}
+.night-card strong,.filmnight .chip.on{font-weight:400}
+.night-card .original-name{font-weight:400}
+.filmnight .chip.on{background:#372f23;color:#f6d582;border-color:#dbb95f}
+.filmnight .chip.on:before{content:'✓';margin-right:5px}
+.filmnight .more-night{border-color:transparent;background:none;color:var(--gold2)}
+.night-hero .night-bg{background:none}
+
 </style>
 <!-- Font license
 Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
@@ -459,7 +520,12 @@ const films=[
 {"id":"tv/95396","de":"Severance","cz":"Odloučení","year":2022,"type":"tv","genre":["Drama","Mystery","Sci-Fi & Fantasy"],"gcz":["Drama","Mysteriózní","Sci-fi a fantasy"],"poster":"lFf6LLrQjYldcZItzOkGmMMigP7.jpg","back":null,"desc":["Angestellte eines Unternehmens erleben eine radikale Trennung von Arbeit und Privatleben.","Zaměstnanci firmy zažívají radikální oddělení práce a soukromého života."],"trailer":null,"seasons":2,"episodes":9,"seriesSnapshot":2023},
 {"id":"tv/136315","de":"The Bear: King of the Kitchen","cz":"Medvěd","year":2022,"type":"tv","genre":["Drama","Komödie"],"gcz":["Drama","Komedie"],"poster":"3MVHF64rlvH1eofKefIoazXwOK0.jpg","back":null,"desc":["Ein Koch übernimmt einen kleinen Familienbetrieb und versucht, ihn neu auszurichten.","Kuchař přebírá malý rodinný podnik a snaží se jej změnit."],"trailer":null,"seasons":2,"episodes":18,"seriesSnapshot":2023}
 ];
-const title=f=>language==='cz'?f.cz:f.de;
+const title=f=>f[language]||f.original||f.de||f.cz||'';
+function filmName(f){
+ const local=title(f),original=f.original||local;
+ const same=t=>t.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+ return '<bdi class="original-name">'+original+'</bdi>'+(local&&same(local)!==same(original)?'<span class="local-name" lang="'+(language==='cz'?'cs':'de')+'">'+local+'</span>':'');
+}
 const genres=f=>(language==='cz'?f.gcz:f.genre).join(' · ');
 const meta=f=>[f.year||'',genres(f),f.type==='movie'?(f.minutes?f.minutes+' min':''):(f.seasons&&!f.seriesSnapshot?f.seasons+' '+D('Staffeln','řad'):D('Serie','Seriál'))].filter(Boolean).join(' · ');
 const find=id=>films.find(f=>f.id===id);
@@ -542,6 +608,7 @@ function loadLocalData(){
  }catch(_){previewStorageIssue='read'}
 }
 function persistLocalData(){
+ catalog.invalidate();
  if(cloud.active()){const saved=cloud.save();catalog.remember();return saved}
  previewDirty=true;
  if(previewStorageIssue)return false;
@@ -598,7 +665,7 @@ function pageTitle(t,sub=''){return '<h1>'+t+'</h1>'+(sub?'<p class="sub" style=
 // Both surfaces use the original clapper silhouette, without its dark image background.
 function brandMark(){return '<span class="brand-mark" aria-hidden="true"></span>'}
 function renderHeader(){$('#head').innerHTML='<button data-action="home" class="brand" aria-label="The Film Box Home">'+brandMark()+'<span>The Film <strong>Box</strong></span></button><div class="header-right">'+btn('lang',language==='de'?'DE / CZ':'CZ / DE','locale')+'<button data-action="profile" class="plain" aria-label="'+D('Profil','Profil')+' '+profile+'">'+avatar(profile)+'</button></div>';$('#notice').innerHTML=cloud.active()?cloud.notice():(previewStorageIssue?D('Speicherproblem · Änderungen nur in dieser Sitzung','Problém úložiště · změny jen v této relaci'):D('Vorschau · lokal auf diesem Gerät gespeichert','Náhled · uloženo místně v tomto zařízení'))+(memberPreview?' '+btn('end-test-profile',D('Testansicht beenden','Ukončit testovací náhled'),'test-return'):'')+' '+cloud.notice();document.documentElement.lang=language==='cz'?'cs':'de'}
-function renderNav(){const active=['moviequiz','match','quizmenu','setup','matchdone'].includes(page)?'quizmenu':page==='night'?'home':page==='detail'?prevPage:page;$('#nav').innerHTML=[['home','home',D('Home','Domů')],['quizmenu','quiz',D('Quiz','Kvíz')],['tips','bulb',D('Tipps','Tipy')],['watch','bookmark','Watchlist']].map(([p,i,t])=>btn(p,t,active===p?'active':'',i,active===p?'aria-current="page"':'')).join('')}
+function renderNav(){const active=['moviequiz','match','quizmenu','setup','matchdone'].includes(page)?'quizmenu':page==='night'?'tips':page==='detail'?prevPage:page;$('#nav').innerHTML=[['home','home',D('Home','Domů')],['quizmenu','quiz',D('Quiz','Kvíz')],['tips','bulb',D('Tipps','Tipy')],['watch','bookmark','Watchlist']].map(([p,i,t])=>btn(p,t,active===p?'active':'',i,active===p?'aria-current="page"':'')).join('')}
 // Local browser time and one random daytime greeting per app/document start.
 const greetingHour=new Date().getHours(), greetingVariant=Math.random()<.5?0:1;
 function personalGreeting(hour=greetingHour,variant=greetingVariant){
@@ -607,7 +674,7 @@ function personalGreeting(hour=greetingHour,variant=greetingVariant){
     hour>=10&&hour<17?(variant===0?D('Servus','Ahoj'):D('Hi','Čau')):D('Guten Abend','Dobrý večer');
   return salutation+', '+name+'!';
 }
-function home(){return '<div class="greeting">'+personalGreeting()+'</div><section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><span class="small">' + (cloud.active()?D('Für dich','Pro tebe'):'Tobi + Tereza')+'</span><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1>'+btn('night',D('Empfehlungen finden','Najít doporučení'),'button primary','play')+'</div></section><div class="section split"><button class="tile" data-action="setup" data-value="movie">'+ico('clapper')+'<strong>'+D('Filmquiz','Filmový kvíz')+'</strong><span class="small">'+D('Filme entdecken und bewerten','Objevovat a hodnotit filmy')+'</span></button><button class="tile" data-action="setup" data-value="tv">'+ico('tv')+'<strong>'+D('Serienquiz','Seriálový kvíz')+'</strong><span class="small">'+D('Serien finden und bewerten','Objevovat a hodnotit seriály')+'</span></button></div>'+'<div class="section section-title"><h2>'+D('Entdecken','Objevujte')+'</h2>'+btn('tips',D('Alle Tipps ›','Všechny tipy ›'),'linkbutton')+'</div>'+listCard(films[1],'tips',cloud.active()?'mine':'both')}
+function home(){return '<div class="greeting">'+personalGreeting()+'</div><section class="hero">'+back(films[0],'hero-photo')+'<div class="hero-content"><span class="small">' + (cloud.active()?D('Für dich','Pro tebe'):'Tobi + Tereza')+'</span><h1>'+D('Was schauen wir heute?','Na co se dnes podíváme?')+'</h1>'+btn('night',D('Empfehlungen finden','Najít doporučení'),'button primary','play')+'</div></section><div class="section split"><button class="tile" data-action="setup" data-value="movie">'+ico('clapper')+'<strong>'+D('Filmquiz','Filmový kvíz')+'</strong><span class="small">'+D('Filme entdecken und bewerten','Objevovat a hodnotit filmy')+'</span></button><button class="tile" data-action="setup" data-value="tv">'+ico('tv')+'<strong>'+D('Serienquiz','Seriálový kvíz')+'</strong><span class="small">'+D('Serien finden und bewerten','Objevovat a hodnotit seriály')+'</span></button></div>'+'<div class="section section-title"><h2>'+D('Entdecken','Objevujte')+'</h2>'+btn('tips',D('Zu den Tipps ›','Zobrazit tipy ›'),'linkbutton')+'</div>'+listCard(films[1],'tips',cloud.active()?'mine':'both')}
 function quizmenu(){return catalog.setup()}
 let roundDeck=null;
 function makeDeck(type){const result=films.filter(f=>type==='all'||f.type===type);for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
@@ -626,7 +693,7 @@ if(!f&&!isMatch)return head+catalog.end();
 if(!f)return head+'<div class="empty section">'+ico('check')+'<h2>'+D('Runde abgeschlossen','Kolo dokončeno')+'</h2><p>'+D('Du hast alle verfügbaren Titel bewertet oder übersprungen.','Všechny dostupné tituly jsou ohodnocené nebo přeskočené.')+'</p>'+(!cloud.active()&&(pair()||isMatch)?btn('turn',D('Mit der anderen Person fortfahren','Pokračovat druhou osobou'),'button full'):'')+btn('quiz-tips',D('Zu den Empfehlungen','Přejít na doporučení'),'button primary full')+btn('quizmenu',D('Zur Quizauswahl','Výběr kvízu'),'button full')+'</div>';
 const leftLabel='← '+(isMatch?D('Kein Interesse','Nemám zájem'):D('Gefällt nicht','Nelíbí se mi')),rightLabel=(isMatch?D('Möchte ich sehen','Chci vidět'):D('Gefällt mir','Líbí se mi'))+' →';
 const hintContent=isMatch?'<span>'+leftLabel+'</span><span style="color:#8ed8ac">'+rightLabel+'</span>':btn('rate',leftLabel,'hint-rate','','data-value="no" aria-label="'+D('Gefällt nicht','Nelíbí se mi')+'"')+btn('rate',rightLabel,'hint-rate','','data-value="yes" aria-label="'+D('Gefällt mir','Líbí se mi')+'"');
-const info='<div class="swipe-deck">'+poster(f)+'<div class="swipe-hint'+(isMatch?'':' quiz-swipe-hint')+'">'+hintContent+'</div><h2 class="film-title">'+title(f)+'</h2><p class="film-meta">'+meta(f)+'</p></div>';
+const info='<div class="swipe-deck">'+poster(f)+'<div class="swipe-hint'+(isMatch?'':' quiz-swipe-hint')+'">'+hintContent+'</div><h2 class="film-title">'+filmName(f)+'</h2><p class="film-meta">'+meta(f)+'</p></div>';
 if(isMatch)return head+info+'<div class="split section">'+btn('interest',D('Kein Interesse','Nemám zájem'),'button danger','x','data-value="no"')+btn('interest',D('Möchte ich sehen','Chci vidět'),'button success','check','data-value="yes"')+'</div>'+btn('add',D('Merken','Uložit'),'button outline full section','bookmark','data-id="'+f.id+'"')+'<p class="tool-note" style="margin-top:12px">'+(cloud.active()?D('Dein Interesse wird getrennt gespeichert. Zu zweit spielen kannst du in der lokalen Testansicht.','Tvůj zájem se ukládá samostatně. Ve dvou lze hrát v místním náhledu.'):D('Interessen sind von Bewertungen getrennt. Test auf einem Gerät.','Zájem je oddělený od hodnocení. Test na jednom zařízení.'))+'</p>';
 const actions=[['unknown','','quiz',D('Unbekannt','Neznámý'),'unknown'],['rate','neutral','meh',D('War okay','Ušlo to'),'neutral'],['rate','favorite','heart',D('Favorit','Oblíbený'),'favorite'],['add','','plus',D('Merken','Uložit'),'add']];
 return head+info+'<div class="action-row quiz-action-row">'+actions.map(([a,v,i,t,c])=>'<button class="act '+c+'" data-action="'+a+'" data-value="'+v+'" data-id="'+f.id+'" aria-label="'+t+'"><span class="circle">'+ico(i)+'</span><span class="label">'+t+'</span></button>').join('')+'</div><div class="neutral-row">'+btn('skip',D('Überspringen','Přeskočit'),'linkbutton')+'</div>'+ (pair()?'<p class="tool-note">'+D('Wechselquiz · '+p+' ist dran','Střídavý kvíz · '+p+' je na řadě')+'</p>':'')}
@@ -651,7 +718,7 @@ function tastePrediction(f,t){
 }
 function recommendationResults(fs,scope){
  const who=scope==='both'?people:[profile],taste=Object.fromEntries(who.map(p=>[p,{movie:buildTaste(p,'movie'),tv:buildTaste(p,'tv')}]));
- return fs.filter(f=>!who.some(p=>Object.hasOwn(tasteWeights,ratings[p][f.id]))).map((f,i)=>{
+ return fs.filter(f=>night.apply&&night.hide===false||!who.some(p=>Object.hasOwn(tasteWeights,ratings[p][f.id]))).map((f,i)=>{
   const predicted=who.map(p=>tastePrediction(f,taste[p][f.type]));
   const veto=predicted.some(x=>x?.veto);
   const known=predicted.every(x=>x&&x.score>0);
@@ -660,10 +727,10 @@ function recommendationResults(fs,scope){
   return {f,score,known,veto,reason,i,watch:lists.both.has(f.id)||who.some(p=>lists[p].has(f.id))};
  }).filter(x=>!x.veto).sort((a,b)=>Number(b.known)-Number(a.known)||b.score-a.score||Number(b.watch)-Number(a.watch)||a.i-b.i);
 }
-function listCard(f,context,scope,suggestion=null){const key=watchTab==='both'?'both':profile;return '<article class="listcard"><div class="listposter">'+photo(f,'w185')+'</div><div class="listbody"><button class="listtitle" data-action="detail" data-id="'+f.id+'"><strong>'+title(f)+'</strong>'+ico('chevron')+'</button><p class="small">'+[f.year,genres(f)].filter(Boolean).join(' · ')+'</p>'+(context==='watch'||catalog.checked(f.id)?catalog.offerLines(f.id,true):'')+(context==='tips'?'<p class="small">'+(suggestion?suggestion.reason:D('Titel zum Entdecken','Titul k objevení'))+'</p>':'')+'</div>'+(context==='watch'?btn('remove','×','remove','','data-id="'+f.id+'" aria-label="'+D('Aus Liste entfernen','Odebrat ze seznamu')+'"'):'')+'</article>'}
+function listCard(f,context,scope,suggestion=null){const key=watchTab==='both'?'both':profile;return '<article class="listcard"><div class="listposter">'+photo(f,'w185')+'</div><div class="listbody"><button class="listtitle" data-action="detail" data-id="'+f.id+'"><strong>'+filmName(f)+'</strong>'+ico('chevron')+'</button><p class="small">'+[f.year,genres(f)].filter(Boolean).join(' · ')+'</p>'+(context==='watch'||catalog.checked(f.id)?catalog.offerLines(f.id,true):'')+(context==='tips'?'<p class="small">'+(suggestion?suggestion.reason:D('Titel zum Entdecken','Titul k objevení'))+'</p>':'')+'</div>'+(context==='watch'?btn('remove','×','remove','','data-id="'+f.id+'" aria-label="'+D('Aus Liste entfernen','Odebrat ze seznamu')+'"'):'')+'</article>'}
 function watch(){return catalog.watchView()}
-function tips(){const ranked=catalog.ranked();return pageTitle(tipsTab==='both'?D('Für euch','Pro vás'):D('Für mich','Pro mě'),ranked.some(x=>x.known)?(cloud.active()?D('Vorschläge aus deinen Bewertungen','Návrhy z tvých hodnocení'):D('Vorschläge aus euren lokalen Bewertungen','Návrhy z místních hodnocení')):D('Noch zu wenige Bewertungen – Titel zum Entdecken','Zatím málo hodnocení – tituly k objevení'))+btn('night',D('Stimmung & Genres','Nálada a žánry'),'button outline full section')+catalog.tipNote()+'<div class="tools">'+(cloud.active()?'':seg('tipstab',[['both',D('Gemeinsam','Společně')],['mine',D('Für mich','Pro mě')]],tipsTab))+seg('tiptype',[['all',D('Beides','Obojí')],['movie',D('Filme','Filmy')],['tv',D('Serien','Seriály')]],tipType)+'<label class="check"><input type="checkbox" data-change="tipsOnly" '+(tipsOnly?'checked':'')+'>'+D('In meinen Abos','V mém předplatném')+'</label></div><div class="cardlist">'+(ranked.length?ranked.slice(0,60).map(x=>listCard(x.f,'tips',tipsTab,x)).join(''):'<div class="empty">'+catalog.noTips()+btn('clearfilter',D('Filter zurücksetzen','Zrušit filtry'),'button')+'</div>')+'</div>'}
-function detail(){const f=find(detailId);if(!f)return '<div class="quiz-heading">'+btn('backdetail','','plain','left','aria-label="'+D('Zurück','Zpět')+'"')+'<h1>'+title(catalog.missing(detailId))+'</h1></div><p class="small">'+D('Titeldaten derzeit nicht verfügbar.','Údaje o titulu nyní nejsou dostupné.')+'</p>'+catalog.ratePanel(catalog.missing(detailId))+catalog.offerDetails(detailId);return '<div class="quiz-heading">'+btn('backdetail','','plain','left','aria-label="'+D('Zurück','Zpět')+'"')+'<strong>'+title(f)+'</strong><span style="width:44px"></span></div><div class="details-hero">'+back(f,'')+'<div><h1>'+title(f)+'</h1><p class="film-meta">'+meta(f)+'</p></div></div><div class="section detail-text">'+(f.desc[language==='cz'?1:0]||'')+catalog.facts(f)+'</div><div class="split section">'+(f.trailer?'<a class="button primary" href="https://www.youtube.com/watch?v='+f.trailer+'" target="_blank" rel="noopener noreferrer">'+ico('play')+'Trailer'+'</a>':btn('notrailer',D('Kein Trailer','Bez traileru'),'button','play'))+btn('add',D('Merken','Uložit'),'button outline','bookmark','data-id="'+f.id+'"')+'</div>'+catalog.ratePanel(f)+catalog.offerDetails(f.id)}
+function tips(){return catalog.tipsView()}
+function detail(){const f=find(detailId);if(!f)return '<div class="quiz-heading">'+btn('backdetail','','plain','left','aria-label="'+D('Zurück','Zpět')+'"')+'<h1>'+title(catalog.missing(detailId))+'</h1></div><p class="small">'+D('Titeldaten derzeit nicht verfügbar.','Údaje o titulu nyní nejsou dostupné.')+'</p>'+catalog.ratePanel(catalog.missing(detailId))+catalog.offerDetails(detailId);return '<div class="quiz-heading">'+btn('backdetail','','plain','left','aria-label="'+D('Zurück','Zpět')+'"')+'<strong>'+D(f.type==='movie'?'Film':'Serie',f.type==='movie'?'Film':'Seriál')+'</strong><span style="width:44px"></span></div><div class="details-hero">'+back(f,'')+'<div><h1>'+filmName(f)+'</h1><p class="film-meta">'+meta(f)+'</p></div></div><div class="section detail-text">'+(f.desc[language==='cz'?1:0]||'')+catalog.facts(f)+'</div><div class="split section">'+(f.trailer?'<a class="button primary" href="https://www.youtube.com/watch?v='+f.trailer+'" target="_blank" rel="noopener noreferrer">'+ico('play')+'Trailer'+'</a>':btn('notrailer',D('Kein Trailer','Bez traileru'),'button','play'))+btn('add',D('Merken','Uložit'),'button outline','bookmark','data-id="'+f.id+'"')+'</div>'+catalog.ratePanel(f)+catalog.offerDetails(f.id)}
 function adminProfiles(){
  if(profile!=='Tobi'||memberPreview)return '';
  const people=cloud.active()?cloud.profiles():[
@@ -679,16 +746,16 @@ function ratingsView(){
  return '<div class="quiz-heading">'+btn('profile','','plain','left','aria-label="'+D('Zurück','Zpět')+'"')+'<h1>'+D('Meine Bewertungen','Moje hodnocení')+'</h1><span style="width:44px"></span></div>'+
  seg('rated-type',[['all',D('Alle','Vše')],['movie',D('Filme','Filmy')],['tv',D('Serien','Seriály')]],ratedType)+
  '<p class="small section">'+ids.length+D(' beantwortete Titel',' zodpovězených titulů')+'</p>'+
- '<div class="cardlist">'+(ids.length?ids.slice(0,ratedLimit).map(id=>{const f=find(id)||catalog.missing(id);return '<article class="listcard"><div class="listposter">'+photo(f,'w185')+'</div><div class="listbody"><button class="listtitle" data-action="detail" data-id="'+id+'"><strong>'+title(f)+'</strong>'+ico('chevron')+'</button><p class="small">'+[f.type==='movie'?D('Film','Film'):D('Serie','Seriál'),f.year].filter(Boolean).join(' · ')+'</p><p class="small">'+labels[ratingValues.indexOf(ratings[profile][id])]+'</p></div></article>'}).join(''):'<div class="empty">'+D('Noch keine Antworten in dieser Auswahl.','V tomto výběru zatím nejsou žádné odpovědi.')+'</div>')+'</div>'+
+ '<div class="cardlist">'+(ids.length?ids.slice(0,ratedLimit).map(id=>{const f=find(id)||catalog.missing(id);return '<article class="listcard"><div class="listposter">'+photo(f,'w185')+'</div><div class="listbody"><button class="listtitle" data-action="detail" data-id="'+id+'"><strong>'+filmName(f)+'</strong>'+ico('chevron')+'</button><p class="small">'+[f.type==='movie'?D('Film','Film'):D('Serie','Seriál'),f.year].filter(Boolean).join(' · ')+'</p><p class="small">'+labels[ratingValues.indexOf(ratings[profile][id])]+'</p></div></article>'}).join(''):'<div class="empty">'+D('Noch keine Antworten in dieser Auswahl.','V tomto výběru zatím nejsou žádné odpovědi.')+'</div>')+'</div>'+
  (ids.length>ratedLimit?btn('rated-more',D('Weitere anzeigen','Zobrazit další'),'button outline full section'):'');
 }
-function settingProfile(){const p=currentPrefs();const counts=['favorite','yes','neutral','no','unseen','forgot'].map(v=>Object.values(ratings[profile]).filter(x=>x===v).length);const max=Math.max(1,...counts);return pageTitle(D('Mein Profil','Můj profil'))+'<div class="profile-person">'+avatar(profile)+'<div class="profile-person-copy"><span>'+profile+'</span><small>'+(profile==='Tobi'?D('Administrator','Správce'):D('Benutzerin','Uživatelka'))+'</small></div></div>'+btn('avatar-open','<span>'+D('Avatar ändern','Změnit avatar')+'</span>'+ico('chevron'),'button outline full avatar-edit','user')+cloud.panel()+adminProfiles()+btn('rated',D('Meine Bewertungen','Moje hodnocení'),'button outline full section','quiz')+'<div class="section"><h2>'+D('Einstellungen','Nastavení')+'</h2><div class="settings" style="margin-top:10px"><div class="row"><label for="pref-lang">'+D('Sprache','Jazyk')+'</label><select id="pref-lang" data-change="lang"><option value="de" '+(language==='de'?'selected':'')+'>Deutsch</option><option value="cz" '+(language==='cz'?'selected':'')+'>Čeština</option></select></div><div class="row"><label for="pref-region">'+D('Streamingland','Země streamování')+'</label><select id="pref-region" data-change="region"><option value="DE" '+(p.region==='DE'?'selected':'')+'>Deutschland</option><option value="CZ" '+(p.region==='CZ'?'selected':'')+'>Česko</option></select></div><div class="row block"><strong>'+D('Meine Abos & Dienste','Moje předplatné a služby')+'</strong>'+subscriptionValues.map(x=>'<label class="check"><input type="checkbox" data-change="subs" value="'+x+'" '+(p.subs.includes(x)?'checked':'')+'>'+x+'</label>').join('')+'</div></div></div><div class="section"><h2>'+D('Geschmacksprofil','Profil vkusu')+'</h2>'+[D('Favoriten','Oblíbené'),D('Gut','Dobré'),D('War okay','Ušlo to'),D('Nein','Ne'),D('Ungesehen','Neviděno'),D('Keine Erinnerung','Nevzpomíná si')].map((s,i)=>'<div class="statrow"><span>'+s+'</span><div class="meter"><span style="width:'+100*counts[i]/max+'%;background:'+(['#ff8f9e','#61cb8b','#e5bc66','#fa6b6d','#868b9a','#868b9a'][i])+'"></span></div><strong>'+counts[i]+'</strong></div>').join('')+'<p class="small">'+(cloud.active()?D('Deine Bewertungen','Tvoje hodnocení'):D('Bewertungen auf diesem Gerät. Noch keine Synchronisierung.','Hodnocení v tomto zařízení. Zatím bez synchronizace.'))+'</p></div>'+ (!cloud.active()&&profile==='Tobi'&&!memberPreview?btn('reset',D('Vorschau zurücksetzen','Obnovit náhled'),'button full section'):'')+credits()}
-function credits(){return '<div class="credits">The Film Box · 0.44 · <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB"></a>Film- und Serienbilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. '+D('Film- und Seriendaten von TMDB. Streamingdaten von JustWatch über TMDB. Basiskatalog mit historischen TMDB-Metadaten (2021/2023), lokalisierte Titel und eigene Kurztexte. Aktuelle Staffelzahlen neuer Serien nicht geprüft.','Data z TMDB. Informace o dostupnosti od JustWatch přes TMDB. Základní katalog: historická metadata TMDB (2021/2023), lokalizované názvy a vlastní stručné popisy. Aktuální počty řad nových seriálů neověřeny.')+' <a href="https://glin.github.io/reactable/articles/popular-movies/popular-movies.html" target="_blank" rel="noopener noreferrer">reactable / TMDB</a> · <a href="https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB Movies Dataset</a> · <a href="https://www.kaggle.com/datasets/asaniczka/full-tmdb-tv-shows-dataset-2023-150k-shows" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB TV Shows Dataset</a> (ODC-BY; <a href="https://github.com/mariimao/csc316-project" target="_blank" rel="noopener noreferrer">2023 export</a>). '+D('Poster werden von TMDB geladen; bei fehlendem Bild bleibt der Titel sichtbar.','Plakáty se načítají z TMDB; při chybě zůstane název viditelný.')+'</div>'}
+function settingProfile(){const p=currentPrefs();const counts=['favorite','yes','neutral','no','unseen','forgot'].map(v=>Object.values(ratings[profile]).filter(x=>x===v).length);const max=Math.max(1,...counts);return pageTitle(D('Mein Profil','Můj profil'))+'<div class="profile-person">'+avatar(profile)+'<div class="profile-person-copy"><span>'+profile+'</span><small>'+(profile==='Tobi'?D('Administrator','Správce'):D('Benutzerin','Uživatelka'))+'</small></div></div>'+btn('avatar-open','<span>'+D('Avatar ändern','Změnit avatar')+'</span>'+ico('chevron'),'button outline full avatar-edit','user')+catalog.privacyPanel()+cloud.panel()+adminProfiles()+btn('rated',D('Meine Bewertungen','Moje hodnocení'),'button outline full section','quiz')+'<div class="section"><h2>'+D('Einstellungen','Nastavení')+'</h2><div class="settings" style="margin-top:10px"><div class="row"><label for="pref-lang">'+D('Sprache','Jazyk')+'</label><select id="pref-lang" data-change="lang"><option value="de" '+(language==='de'?'selected':'')+'>Deutsch</option><option value="cz" '+(language==='cz'?'selected':'')+'>Čeština</option></select></div><div class="row"><label for="pref-region">'+D('Streamingland','Země streamování')+'</label><select id="pref-region" data-change="region"><option value="DE" '+(p.region==='DE'?'selected':'')+'>Deutschland</option><option value="CZ" '+(p.region==='CZ'?'selected':'')+'>Česko</option></select></div><div class="row block"><strong>'+D('Meine Abos & Dienste','Moje předplatné a služby')+'</strong>'+subscriptionValues.map(x=>'<label class="check"><input type="checkbox" data-change="subs" value="'+x+'" '+(p.subs.includes(x)?'checked':'')+'>'+x+'</label>').join('')+'</div></div></div><div class="section"><h2>'+D('Geschmacksprofil','Profil vkusu')+'</h2>'+[D('Favoriten','Oblíbené'),D('Gut','Dobré'),D('War okay','Ušlo to'),D('Nein','Ne'),D('Ungesehen','Neviděno'),D('Keine Erinnerung','Nevzpomíná si')].map((s,i)=>'<div class="statrow"><span>'+s+'</span><div class="meter"><span style="width:'+100*counts[i]/max+'%;background:'+(['#ff8f9e','#61cb8b','#e5bc66','#fa6b6d','#868b9a','#868b9a'][i])+'"></span></div><strong>'+counts[i]+'</strong></div>').join('')+'<p class="small">'+(cloud.active()?D('Deine Bewertungen','Tvoje hodnocení'):D('Bewertungen auf diesem Gerät. Noch keine Synchronisierung.','Hodnocení v tomto zařízení. Zatím bez synchronizace.'))+'</p></div>'+ (!cloud.active()&&profile==='Tobi'&&!memberPreview?btn('reset',D('Vorschau zurücksetzen','Obnovit náhled'),'button full section'):'')+credits()}
+function credits(){return '<div class="credits">The Film Box · 0.45 · <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB"></a>Film- und Serienbilder: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. '+D('Film- und Seriendaten von TMDB. Streamingdaten von JustWatch über TMDB. Basiskatalog mit historischen TMDB-Metadaten (2021/2023), lokalisierte Titel und eigene Kurztexte. Aktuelle Staffelzahlen neuer Serien nicht geprüft.','Data z TMDB. Informace o dostupnosti od JustWatch přes TMDB. Základní katalog: historická metadata TMDB (2021/2023), lokalizované názvy a vlastní stručné popisy. Aktuální počty řad nových seriálů neověřeny.')+' <a href="https://glin.github.io/reactable/articles/popular-movies/popular-movies.html" target="_blank" rel="noopener noreferrer">reactable / TMDB</a> · <a href="https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB Movies Dataset</a> · <a href="https://www.kaggle.com/datasets/asaniczka/full-tmdb-tv-shows-dataset-2023-150k-shows" target="_blank" rel="noopener noreferrer">Asaniczka, TMDB TV Shows Dataset</a> (ODC-BY; <a href="https://github.com/mariimao/csc316-project" target="_blank" rel="noopener noreferrer">2023 export</a>). '+D('Poster werden von TMDB geladen; bei fehlendem Bild bleibt der Titel sichtbar.','Plakáty se načítají z TMDB; při chybě zůstane název viditelný.')+'</div>'}
 function nightPage(){return catalog.nightView()}
-function matchDone(){const f=find(matchFilm);return '<div style="text-align:center"><h1 class="match-title">'+D('Ein Match!','Shoda!')+'</h1><p class="sub">'+D('Tobi + Tereza möchten diesen Titel sehen.','Tobi + Tereza chtějí tento titul vidět.')+'</p><div class="match-pair">'+avatar('Tobi')+'<span>+</span>'+avatar('Tereza')+'</div>'+poster(f)+'<h2>'+title(f)+'</h2><p class="small">'+meta(f)+'</p><p class="badge green big-match">✓ '+D('Gemeinsame Watchlist gespeichert','Uloženo do společného seznamu')+'</p>'+btn('matchwatch',D('Zur gemeinsamen Watchlist','Do společného seznamu'),'button primary full','bookmark')+btn('continueMatch',D('Weiter matchen','Pokračovat ve shodách'),'button outline full section')+'</div>'}
+function matchDone(){const f=find(matchFilm);return '<div style="text-align:center"><h1 class="match-title">'+D('Ein Match!','Shoda!')+'</h1><p class="sub">'+D('Tobi + Tereza möchten diesen Titel sehen.','Tobi + Tereza chtějí tento titul vidět.')+'</p><div class="match-pair">'+avatar('Tobi')+'<span>+</span>'+avatar('Tereza')+'</div>'+poster(f)+'<h2>'+filmName(f)+'</h2><p class="small">'+meta(f)+'</p><p class="badge green big-match">✓ '+D('Gemeinsame Watchlist gespeichert','Uloženo do společného seznamu')+'</p>'+btn('matchwatch',D('Zur gemeinsamen Watchlist','Do společného seznamu'),'button primary full','bookmark')+btn('continueMatch',D('Weiter matchen','Pokračovat ve shodách'),'button outline full section')+'</div>'}
 function renderModal(){const m=$('#modal');if(!modalType){m.innerHTML='';return}const f=sheetFilm;let titleText='',body='';
 if(modalType==='unknown'){titleText=D('Kennst du den Titel?','Znáš tento titul?');body=btn('rate',D('Ungesehen','Neviděno'),'button full','','data-value="unseen"')+btn('rate',D('Kann mich nicht erinnern','Nevzpomínám si'),'button full','','data-value="forgot"')+'<p class="small">'+D('Beide Antworten zählen nicht als negative Bewertung.','Ani jedna odpověď není záporné hodnocení.')+'</p>'}
-if(modalType==='add'){titleText=D('Auf welche Watchlist?','Do kterého seznamu?');body='<p class="sub">'+title(f)+'</p>'+btn('save',D('Meine Watchlist','Můj seznam')+' · '+(page==='match'||page==='moviequiz'?activePerson():profile),'button full','bookmark','data-value="mine"')+btn('save',D('Gemeinsame Watchlist','Společný seznam'),'button full','users','data-value="both"')+btn('save',D('Beide Watchlists','Oba seznamy'),'button primary full','plus','data-value="all"')}
+if(modalType==='add'){titleText=D('Auf welche Watchlist?','Do kterého seznamu?');body='<p class="sub">'+filmName(f)+'</p>'+btn('save',D('Meine Watchlist','Můj seznam')+' · '+(page==='match'||page==='moviequiz'?activePerson():profile),'button full','bookmark','data-value="mine"')+btn('save',D('Gemeinsame Watchlist','Společný seznam'),'button full','users','data-value="both"')+btn('save',D('Beide Watchlists','Oba seznamy'),'button primary full','plus','data-value="all"')}
 if(modalType==='avatar'){titleText=D('Avatar auswählen','Vybrat avatar')+' · '+avatarOwner;body=avatarChoices()}
 if(modalType==='reset'){titleText=D('Vorschau zurücksetzen?','Obnovit náhled?');body='<p class="sub">'+D('Alle lokal gespeicherten Testbewertungen, Interessen und Watchlists beider Profile werden geleert. Echte Daten werden nicht berührt.','Místní zkušební hodnocení, zájmy a seznamy obou profilů budou vymazány. Skutečná data zůstanou beze změny.')+'</p>'+btn('resetdo',D('Zurücksetzen','Obnovit'),'button danger full')}
 m.innerHTML='<div class="dialog-backdrop" data-action="dismissoutside"><section class="sheet'+(modalType==='avatar'?' avatar-sheet':'')+'" role="dialog" aria-modal="true" aria-label="'+titleText+'"><div class="sheet-head"><h2>'+titleText+'</h2>'+btn('close','','plain','x','aria-label="'+D('Schließen','Zavřít')+'"')+'</div>'+body+'</section></div>'}
@@ -708,11 +775,11 @@ function doUndo(){if(!['moviequiz','match'].includes(page)||cloud.blocked())retu
 let clickSuppressed=false;
 function wireSwipe(){const card=$('#swipe-card');if(!card||!['moviequiz','match'].includes(page))return;let startX=0,startY=0,pointer=null,dx=0;card.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;pointer=e.pointerId;startX=e.clientX;startY=e.clientY;dx=0;card.setPointerCapture(pointer);card.classList.add('dragging')});card.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;dx=e.clientX-startX;if(Math.abs(dx)>Math.abs(e.clientY-startY)){card.style.transform='translateX('+Math.max(-110,Math.min(110,dx))+'px) rotate('+Math.max(-13,Math.min(13,dx/8))+'deg)'}});function end(e){if(pointer!==e.pointerId)return;const valid=e.type!=='pointercancel'&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(e.clientY-startY)*1.25;pointer=null;card.classList.remove('dragging');card.style.transform='';if(valid){clickSuppressed=true;setTimeout(()=>clickSuppressed=false,350);record(dx>0?'yes':'no',page==='match')}}card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end)}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(!b||clickSuppressed||b.disabled)return;let a=b.dataset.action,v=b.dataset.value,id=b.dataset.id;if(cloud.pending()){catalog.early(a,v);return}if(cloud.blocked()||cloud.handle(a,id)||catalog.handle(a,v,id))return;if(a==='dismissoutside'){if(e.target===b){if(modalType==='avatar'){closeAvatarPicker();return}modalType='';renderModal()}return}
-if(['home','quizmenu','tips','watch','profile','night'].includes(a)){if(a==='tips')night.apply=false;show(a);return}
+if(['home','quizmenu','watch','profile'].includes(a)){show(a);return}
 switch(a){
-case 'lang':language=language==='de'?'cz':'de';currentPrefs().language=language;persistLocalData();render();break;
-case 'selectprofile':if(profile==='Tobi'&&!memberPreview&&v==='Tereza'&&!modalType){memberPreview=true;profile='Tereza';language=currentPrefs().language;turn=profile;history=[];render()}break;
-case 'end-test-profile':if(memberPreview&&profile==='Tereza'&&!modalType){memberPreview=false;profile='Tobi';language=currentPrefs().language;turn=profile;history=[];render()}break;
+case 'lang':catalog.invalidate();language=language==='de'?'cz':'de';currentPrefs().language=language;persistLocalData();render();break;
+case 'selectprofile':catalog.resetEvening();if(profile==='Tobi'&&!memberPreview&&v==='Tereza'&&!modalType){memberPreview=true;profile='Tereza';language=currentPrefs().language;turn=profile;history=[];render()}break;
+case 'end-test-profile':catalog.resetEvening();if(memberPreview&&profile==='Tereza'&&!modalType){memberPreview=false;profile='Tobi';language=currentPrefs().language;turn=profile;history=[];render()}break;
 case 'avatar-open':openAvatarPicker();break;
 case 'avatar-choice':chooseAvatar(v);break;
 case 'avatar-group':switchAvatarCollection(v);break;
@@ -732,22 +799,22 @@ case 'skip':skipQuiz();break;
 case 'watchtab':watchTab=v;render();break;
 case 'remove':lists[watchTab==='both'?'both':profile].delete(id);persistLocalData();render();toast(localSaveMessage('Entfernt','Odebráno'));break;
 
-case 'tipstab':tipsTab=v;render();break;
+
 case 'tiptype':tipType=v;render();break;
-case 'clearfilter':tipsOnly=false;tipType='all';night.apply=false;render();break;
+
 case 'detail':detailId=id;prevPage=page;show('detail');break;
 case 'backdetail':show(prevPage);break;
 case 'notrailer':toast(D('Kein offizieller Trailer im Test gelistet.','V testu není uveden oficiální trailer.'));break;
-case 'nighttype':night.type=v;render();break;
-case 'mood':night.mood=v;render();break;
+
+
 case 'time':night.time=v;render();break;
-case 'nightgo':tipType=night.type;tipsOnly=night.subs;tipsTab=cloud.active()?'mine':'both';night.apply=true;show('tips');break;
+
 case 'matchwatch':watchTab='both';show('watch');break;
 case 'continueMatch':show('match');break;
 case 'reset':if(profile==='Tobi'&&!memberPreview){modalType='reset';renderModal()}break;
 case 'resetdo':if(profile!=='Tobi'||memberPreview||modalType!=='reset')break;people.forEach(p=>{ratings[p]={};interests[p]={};lists[p].clear()});lists.both.clear();history=[];skipped.clear();modalType='';persistLocalData();render();toast(localSaveMessage('Testdaten zurückgesetzt','Testovací data obnovena'));break;
 }});
-document.addEventListener('change',e=>{const f=e.target,k=f.dataset.change;if(cloud.blocked()||!k)return;switch(k){case 'offers':catalog.setOfferFilter(f.value);break;case 'tipsOnly':tipsOnly=f.checked;break;case 'nightSubs':night.subs=f.checked;break;case 'lang':language=f.value;currentPrefs().language=language;break;case 'region':currentPrefs().region=f.value;break;case 'subs':{const s=currentPrefs().subs;if(f.checked&&!s.includes(f.value))s.push(f.value);else if(!f.checked)currentPrefs().subs=s.filter(v=>v!==f.value);break}}if(['lang','region','subs'].includes(k))persistLocalData();render()});
+document.addEventListener('change',e=>{const f=e.target,k=f.dataset.change;if(cloud.blocked()||!k)return;switch(k){case 'offers':catalog.setOfferFilter(f.value);break;case 'tipsOnly':tipsOnly=f.checked;break;case 'nightSubs':night.subs=f.checked;break;case 'nightHide':night.hide=f.checked;break;case 'nightCountry':night.region=f.value;break;case 'lang':catalog.invalidate();language=f.value;currentPrefs().language=language;break;case 'region':currentPrefs().region=f.value;break;case 'subs':{const s=currentPrefs().subs;if(f.checked&&!s.includes(f.value))s.push(f.value);else if(!f.checked)currentPrefs().subs=s.filter(v=>v!==f.value);break}}if(['region','subs'].includes(k))catalog.resetEvening();if(['lang','region','subs'].includes(k))persistLocalData();render()});
 document.addEventListener('keydown',e=>{
 if(cloud.blocked())return;
 if(e.key==='Escape'&&modalType){if(modalType==='avatar'){closeAvatarPicker();return}modalType='';renderModal();return}
@@ -925,6 +992,8 @@ const cloud=(()=>{
    if(here===old&&!sent.has(k))put(local,k,remote);
    else if(remote!==old)blocked[k]=true;
   }
+  catalog.receiveStatus(server.evening);
+  if(state.rev&&(state.rev.ratings!==server.revisions.ratings||state.rev.watchlists!==server.revisions.watchlists))catalog.invalidate();
   state.catalog=server.catalog===1?1:0;state.device=server.deviceId;
   try{localStorage.setItem(hint,state.catalog===1?state.device:'')}catch(_){}
   state.base=server.values;state.rev=server.revisions;state.flight=null;
@@ -971,7 +1040,7 @@ const cloud=(()=>{
    modalType='';sheetFilm=null;
    toast(D('Quiz aktualisiert. Bitte Titel prüfen.','Kvíz aktualizován. Zkontroluj titul.'));
   }
-  if(!modalType&&(full||page==='profile'))render();else renderHeader()
+  if(!modalType&&(full||page==='profile'||page==='tips'))render();else renderHeader()
  }
  async function sync(pull=true){
   if(!active()||busy||previewDirty)return;
@@ -1170,7 +1239,12 @@ const cloud=(()=>{
   try{return await request({action:'catalog',query})}
   catch(e){if(e.message==='UNAUTHORIZED')lock();throw e}
  }
- return {startSession,active,save,notice,panel,handle,online,catalogRequest,profiles:()=>profileDirectory.slice(),pending:()=>booting,blocked:()=>booting||stopped||page==='locked'};
+ async function eveningRequest(action,fields={}){
+  if(!online())throw Error('CATALOG_UNAVAILABLE');
+  try{return await request({action,...fields})}catch(e){if(e.message==='UNAUTHORIZED')lock();throw e}
+ }
+ const syncState=()=>issue||previewDirty||state&&keys(state.blocked).length?'error':busy||state&&pending().length?'waiting':'ready';
+ return {startSession,active,save,notice,panel,handle,online,catalogRequest,eveningRequest,syncState,profiles:()=>profileDirectory.slice(),pending:()=>booting,blocked:()=>booting||stopped||page==='locked'};
 })();
 
 // Discover and replenish directly in the quiz and suggestions. Never send local ratings, profile names or lists to TMDB.
@@ -1212,7 +1286,9 @@ const catalog=(()=>{
  const num=x=>Number.isSafeInteger(x)&&x>0&&x<=10000?x:0;
  // Availability lives in memory, separate from personal data and the sync journal.
  const offerNames=()=>({flatrate:D('Im Abo','Předplatné'),free:D('Kostenlos','Zdarma'),ads:D('Mit Werbung','S reklamou'),rent:D('Leihen','Půjčit'),buy:D('Kaufen','Koupit')});
- const offerKey=(id,region=currentPrefs().region)=>region+':'+id;
+ const territory=()=>(page==='tips'||page==='detail'&&prevPage==='tips')&&plan?plan.region:currentPrefs().region;
+ const selectedSubs=()=>(page==='tips'||page==='detail'&&prevPage==='tips')&&plan?plan.providers:currentPrefs().subs;
+ const offerKey=(id,region=territory())=>region+':'+id;
  const offers=new Map(),offerErrors=new Map(),pendingOffers=new Set(),attempted=new Set();
  const offerTTL=30*60*1000;
  let offerFilter='',watchText='',oldBackend=false;
@@ -1221,10 +1297,10 @@ const catalog=(()=>{
   const key=offerKey(id),o=offers.get(key);
   return !!o&&!offerErrors.has(key)&&Date.now()-o.at<offerTTL;
  };
- const mine=id=>fresh(id)?offerFor(id).groups.flatrate.filter(p=>p.sub&&currentPrefs().subs.includes(p.sub)):[];
+ const mine=id=>fresh(id)?offerFor(id).groups.flatrate.filter(p=>p.sub&&selectedSubs().includes(p.sub)):[];
  const watchIds=()=>[...lists[watchTab==='both'?'both':profile]].filter(idOK);
  const when=at=>new Date(at).toLocaleString(language==='cz'?'cs-CZ':'de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
- const source=()=>'<span class="offer-source">JustWatch · TMDB · '+currentPrefs().region+'</span>';
+ const source=()=>'<span class="offer-source">JustWatch · TMDB · '+territory()+'</span>';
  function serviceMessage(code){
   switch(code){
    case 'CATALOG_CONFIG':return D('Der TMDB-Zugang ist im Backend noch nicht eingerichtet.','V backendu chybí přístup k TMDB.');
@@ -1249,15 +1325,15 @@ const catalog=(()=>{
  // One batch at a time. Never attach a delayed reply to a different territory.
  async function checkOffers(input,refresh=false){
   if(!cloud.online()||oldBackend&&!refresh)return;
-  const {lang,region}=locale(),key=id=>offerKey(id,region),owner=profile;
+  const {lang}=locale(),region=territory(),key=id=>offerKey(id,region),owner=profile;
   const ids=[...new Set(input)].filter(id=>idOK(id)&&!pendingOffers.has(key(id))&&(refresh||!fresh(id))).slice(0,40);
   if(!ids.length)return;
   ids.forEach(id=>{pendingOffers.add(key(id));attempted.add(key(id))});
-  const repaint=()=>{if(cloud.online()&&!modalType&&['watch','detail','tips'].includes(page)&&currentPrefs().region===region&&profile===owner)render()};
+  const repaint=()=>{if(cloud.online()&&!modalType&&['watch','detail','tips'].includes(page)&&territory()===region&&profile===owner)render()};
   repaint();
   try{
    for(let i=0;i<ids.length;i+=8){
-    if(!cloud.online()||profile!==owner||currentPrefs().region!==region)break;
+    if(!cloud.online()||profile!==owner||territory()!==region)break;
     const batch=ids.slice(i,i+8);
     try{
      const result=await cloud.catalogRequest({op:'offers',lang,region,ids:batch,refresh});
@@ -1287,6 +1363,16 @@ const catalog=(()=>{
   const err=ids.map(id=>offerErrors.get(offerKey(id))).find(Boolean);
   return busy?note(D('Angebote werden geprüft …','Ověřuji dostupnost …')):oldBackend||err?note(serviceMessage(oldBackend?'UPGRADE':err)):'';
  }
+ function providerNames(rows,details=false,selected=[]){
+  const prime=rows.filter(p=>p.sub==='Prime Video'&&/^Amazon Prime Video( with Ads)?$/i.test(p.name));
+  const combine=prime.some(p=>/ with Ads$/i.test(p.name))&&prime.some(p=>! / with Ads$/i.test(p.name));
+  return rows.flatMap(p=>{
+   const mark=details&&selected.includes(p)?'✓ ':'';
+   if(!combine||!prime.includes(p))return [mark+esc(p.name)];
+   if(p!==prime[0])return [];
+   return [mark+'Prime Video'+(details?D(' (mit und ohne Werbung)',' (s reklamou i bez ní)'):'')];
+  });
+ }
  function offerLines(id,compact=false){
   const o=offerFor(id);
   if(!o||!fresh(id))return '<span class="badge gray">'+(o?D('Veraltet','Zastaralé')+' · '+when(o.at):D('Streaming ungeprüft','Dostupnost neověřena'))+'</span>';
@@ -1295,7 +1381,7 @@ const catalog=(()=>{
   if(compact&&page==='watch'&&offerFilter)rows=rows.filter(k=>k===(offerFilter==='mine'?'flatrate':offerFilter));
   const html=rows.map(k=>{
    const matched=k==='flatrate'&&selected.length>0;
-   const names=(matched&&compact?selected:o.groups[k]).map(p=>(matched&&!compact&&selected.includes(p)?'✓ ':'')+esc(p.name));
+   const names=providerNames(matched&&compact?selected:o.groups[k],!compact,matched?selected:[]);
    const summary=compact&&names.length>2?names.slice(0,2).join(', ')+' +'+(names.length-2):names.join(', ');
    return '<div class="offer-line'+(matched?' in-sub':'')+'"><strong>'+(matched&&compact?D('✓ In meinem Abo','✓ V mém předplatném'):labels[k])+'</strong> · '+summary+'</div>';
   }).join('');
@@ -1304,10 +1390,10 @@ const catalog=(()=>{
  }
  function offerDetails(id){
   const busy=pendingOffers.has(offerKey(id));
-  return block(D('Streaming','Streamování')+' · '+currentPrefs().region,
+  return block(D('Streaming','Streamování')+' · '+territory(),
    '<div class="tools">'+offerLines(id)+offerStatus([id])+note(source()+'<br>'+D('Preise, Sprachfassungen und einzelne Staffeln bitte beim Anbieter prüfen.','Ceny, jazyk a jednotlivé řady ověř u poskytovatele.'))+
    (cloud.online()?btn('offer-one',D('Angebote aktualisieren','Aktualizovat nabídky'),'button full','refresh',busy?'disabled':''):'')+
-   '<a class="button outline full" href="https://www.themoviedb.org/'+id+'/watch?locale='+currentPrefs().region+'" target="_blank" rel="noopener noreferrer">'+D('Anbieter bei TMDB ansehen','Zobrazit nabídky na TMDB')+ico('chevron')+'</a></div>');
+   '<a class="button outline full" href="https://www.themoviedb.org/'+id+'/watch?locale='+territory()+'" target="_blank" rel="noopener noreferrer">'+D('Anbieter bei TMDB ansehen','Zobrazit nabídky na TMDB')+ico('chevron')+'</a></div>');
  }
  function searchWatch(){
   if(page!=='watch')return;
@@ -1364,9 +1450,9 @@ const catalog=(()=>{
   if(!f){f={id:row.id,type:row.id.split('/')[0],desc:['','']};films.push(f)}
   const gs=genresTable.filter(([id])=>row.g.includes(id));
   if(gs.length||!f.genre){f.genre=gs.map(x=>x[1]);f.gcz=gs.map(x=>x[2])}
-  const name=esc(row.title.slice(0,180));
-  f[lang]=name;f.de=f.de||name;f.cz=f.cz||name;
-  f.original=esc(String(row.original||'').slice(0,180));
+  const name=esc(row.title.trim().slice(0,180));
+  f[lang]=name;
+  if(typeof row.original==='string'&&row.original.trim())f.original=esc(row.original.trim().slice(0,180));
   f.origLang=/^[a-z]{2}$/.test(row.originalLanguage)?row.originalLanguage:'';
   f.year=num(row.year)||f.year||0;f.minutes=num(row.minutes)||f.minutes||0;if(num(row.seasons))delete f.seriesSnapshot;f.seasons=num(row.seasons)||f.seasons||0;
   f.poster=img(row.poster)||f.poster||'';f.back=img(row.back)||f.back||'';
@@ -1375,7 +1461,7 @@ const catalog=(()=>{
  function remember(){
   if(!cloud.active())return;
   try{
-   const relevant=f=>!staticIds.has(f.id)&&(lists[profile].has(f.id)||lists.both.has(f.id)||ratings[profile][f.id]);
+   const relevant=f=>staticIds.has(f.id)||lists[profile].has(f.id)||lists.both.has(f.id)||ratings[profile][f.id];
    const rows=films.filter(relevant).map(f=>metadata.get(language+f.id)).filter(Boolean);
    localStorage.setItem(cacheName(),JSON.stringify(rows.slice(-550)));
   }catch(_){} // Metadata is optional. Profile data uses the sync journal.
@@ -1396,13 +1482,21 @@ const catalog=(()=>{
  }
  let hydrating=false;
  let hydrationBudget=24;
- const needed=()=>[...new Set(page==='rated'?ownRatedIds().slice(0,ratedLimit):page==='watch'?[...lists[watchTab==='both'?'both':profile]]:[...Object.keys(ratings[profile]).reverse(),...lists[profile],...lists.both])].filter(id=>idOK(id)&&!staticIds.has(id)&&!metadata.has(language+id));
+ function needed(){
+  const quizPage=page==='moviequiz'||page==='match';
+  const visible=page==='home'?[films[1].id]:page==='rated'?ownRatedIds().slice(0,ratedLimit):page==='watch'?[...lists[watchTab==='both'?'both':profile]]:
+    quizPage?deck().filter(f=>!Object.hasOwn((page==='match'?interests:ratings)[activePerson()],f.id)&&!skipped.has('q'+activePerson()+f.id)).slice(0,6).map(f=>f.id):
+    page==='tips'?legacyRank().slice(0,3).map(x=>x.f.id):[];
+  return [...new Set(visible)].filter(id=>idOK(id)&&!metadata.has(language+id)&&(!staticIds.has(id)||!find(id)?.original));
+ }
  function watchNote(key){
   return [...lists[key]].some(id=>!find(id)||!staticIds.has(id)&&!metadata.has(language+id))?note(D('Einige Titeldaten fehlen. Die Einträge bleiben gespeichert.','Některé údaje chybí. Položky zůstávají uložené.'))+(cloud.online()?btn('lib-retry-cards',D('Titel laden','Načíst tituly'),'button outline full'):''):'';
  }
  async function hydrate(){
   if(hydrating||!cloud.online()||hydrationBudget<=0)return;
-  const lang=language,ids=needed().filter(id=>!hydrated.has(lang+id)).slice(0,8);
+  const lang=language,targetPage=page,wanted=needed();
+  if(['moviequiz','match'].includes(page)&&(!wanted.length||wanted[0]!==nextFilm(page==='match')?.id))return;
+  const ids=wanted.filter(id=>!hydrated.has(lang+id)).slice(0,8);
   if(!ids.length)return;
   hydrating=true;hydrationBudget-=ids.length;ids.forEach(id=>hydrated.add(lang+id));
   let again=false;
@@ -1413,7 +1507,14 @@ const catalog=(()=>{
    remember();again=result.items.length>0;
   }catch(_){}
   finally{hydrating=false}
-  if(again&&cloud.active()&&!modalType&&['watch','tips','rated'].includes(page))render();
+  if(again&&cloud.active()&&!modalType){
+   if(['watch','tips','rated','home'].includes(page))render();
+   if(['moviequiz','match'].includes(page)){
+    const card=nextFilm(page==='match'),node=$('.film-title');
+    if(card&&node)node.innerHTML=filmName(card);
+    if(language!==lang||card&&!ids.includes(card.id))hydrate();
+   }
+  }
  }
  let loadingDetail='';
  const detailKey=()=>language+detailId;
@@ -1436,7 +1537,7 @@ const catalog=(()=>{
   if(!cloud.online())return '';
   const d=details.get(detailKey());
   if(!d)return d===undefined?note(D('Details werden geladen …','Načítání podrobností …')):btn('lib-detail-retry',D('Details erneut laden','Znovu načíst podrobnosti'),'button full section');
-  return note([f.original!==title(f)?f.original:'',...(d.countries||[]).map(esc)].filter(Boolean).join(' · '))+
+  return note((d.countries||[]).map(esc).filter(Boolean).join(' · '))+
    [[f.type==='tv'?D('Idee','Námět'):D('Regie','Režie'),d.directors],[D('Besetzung','Obsazení'),d.cast]].map(([k,a])=>a?.length?note('<strong>'+k+'</strong> · '+a.map(esc).join(', ')):'').join('');
  }
  function ratePanel(f){
@@ -1493,6 +1594,7 @@ const catalog=(()=>{
   return out;
  }
  function begin(type){
+  hydrationBudget=220;
   chosen=values(chosen,type);
   const local=films.filter(f=>!f.upcoming&&fits(f,type,chosen)&&(!ratings[profile][f.id]||!cloud.active()&&pair()&&!ratings[people.find(x=>x!==profile)][f.id]));
   sessionRound={type,chosen:[...chosen],n:0,pages:{},load:false,more:cloud.online(),error:false,seen:new Set(local.map(f=>f.id)),tried:0,until:0};
@@ -1575,35 +1677,287 @@ const catalog=(()=>{
    if(bar)bar.style.width=100*countDone(false)/(roundDeck.length||1)+'%';
   }
  }
- function nightView(){
-  return '<div class="filmnight">'+pageTitle(D('Was schauen wir heute?','Na co se dnes podíváme?'))+
-   '<div class="section">'+seg('nighttype',types(),night.type)+'</div>'+
-   block(D('Welche Stimmung passt heute?','Jaká nálada se dnes hodí?'),chips('mood',moodNames(),moods,D('Überraschung','Překvapení')))+
-   block(D('Genres','Žánry'),note(D('Mehrfachauswahl · Mehr Übereinstimmungen zählen stärker.','Více možností · Více shod má vyšší váhu.'))+gchips('ngenre',nightGenres,night.type))+
-   block(D('Wie viel Zeit habt ihr?','Kolik máte času?'),seg('time',[['90',D('Bis 90 Min.','Do 90 min')],['120',D('Bis 120 Min.','Do 120 min')],['all',D('Egal','Nezáleží')]],night.time)+
-    note(D('Zeitfilter nur für Filme mit bekannter Laufzeit.','Časový filtr jen pro filmy se známou délkou.')))+
-   '<label class="check section"><input type="checkbox" data-change="nightSubs" '+(night.subs?'checked':'')+'>'+D('Nur in meinen Abos','Pouze s mým předplatným')+'</label>'+
-   note(currentPrefs().subs.map(esc).join(' · ')||D('Keine Dienste ausgewählt','Nejsou vybrány žádné služby'))+
-   btn('profile',D('Meine Dienste ändern','Upravit služby'),'linkbutton')+
-   btn('nightgo',D('Empfehlungen finden','Najít doporučení'),'button primary full section','search')+'</div>';
+ // A plan lives in this tab only. It never writes to the profile or its subscription preferences.
+ let access,checking=false,consentError='',plan=null,serial=0,requestKey='',phase='',failure='',picks=[],partial=false,explain='',pageNum=1;
+ const both=()=>tipsTab==='both';
+ const scopeTabs=()=>seg('tipstab',[['mine',D('Für mich','Pro mě')],['both',D('Für uns','Pro nás')]],tipsTab);
+ const nightTitle=()=>both()?D('Euer Filmabend','Váš filmový večer'):D('Dein Filmabend','Tvůj filmový večer');
+ const badgePair=()=>'<span class="night-faces">'+(both()?people.map(avatar).join(''):avatar(profile))+'</span>';
+ const defaults=()=>({type:tipType,minutes:0,genres:[],moods:[],region:currentPrefs().region,providers:currentPrefs().subs.slice(),only:false,hide:true});
+ const choice=()=>plan||defaults();
+ const country=v=>v==='DE'?D('Deutschland','Německo'):D('Tschechien','Česko');
+ const validAccess=x=>x?.version===1&&Number.isSafeInteger(x.revision)&&x.revision>=0&&typeof x.enabled==='boolean'&&typeof x.together==='boolean'&&(!x.together||x.enabled);
+ function invalidate(){
+  serial++;requestKey='';phase='';picks=[];partial=false;failure='';explain='';tipReq='';tipSet.clear();tipState='';
  }
+ function receiveStatus(s){
+  if(validAccess(s)&&access&&s.revision<access.revision)return;
+  const next=validAccess(s)?s:null;
+  if(next?.revision!==access?.revision||!!access!==!!next)invalidate();
+  access=next;
+ }
+ const statusText=()=>access?.together?D('Beide haben zugestimmt.','Oba souhlasíte.'):access?.enabled?D('Deine Freigabe ist gespeichert. Die zweite Zustimmung fehlt noch.','Tvůj souhlas je uložen. Čekáme na souhlas druhé osoby.'):D('Der Vergleich ist ausgeschaltet.','Porovnání je vypnuté.');
+ const updating=()=>note(D('Freigabe wird geprüft …','Ověřuji souhlas …'));
+ function privacyPanel(full=false){
+  if(!cloud.active()||!cloud.online()&&!full)return '';
+  const caption=D('Gemeinsame Tipps','Společné tipy');
+  const absent=D('Gemeinsame Tipps brauchen die Serverversion 0.45. Deine persönlichen Tipps bleiben verfügbar.','Společné tipy vyžadují server verze 0.45. Osobní tipy zůstávají dostupné.');
+  const copy=D('Erst wenn ihr beide zustimmt, vergleicht der Server eure Bewertungen. Ihr seht gemeinsame Tipps und geteilte Vorlieben. Einzelne Bewertungen und private Listen bleiben privat.','Server porovná hodnocení, až oba souhlasíte. Uvidíte společné tipy a zájmy. Jednotlivá hodnocení a osobní seznamy zůstanou soukromé.');
+  const revoke=D('Im Profil könnt ihr den Vergleich jederzeit beenden. Eure Listen bleiben erhalten.','Každý může porovnání kdykoli vypnout v profilu. Seznamy zůstanou uložené.');
+  const retry=btn('night-check',D('Freigabe prüfen','Ověřit souhlas'),'linkbutton');
+  const err=consentError?'<p role="alert">'+(consentError==='CONFLICT'?D('Die Freigabe hat sich geändert. Bitte erneut prüfen.','Souhlas se změnil. Zkontroluj ho znovu.'):D('Änderung oder Abruf nicht bestätigt. Bitte erneut prüfen.','Změnu nebo načtení se nepodařilo potvrdit. Zkontroluj stav znovu.'))+'</p>':'';
+  return '<section class="night-privacy"><h2>'+caption+'</h2>'+
+   (checking||cloud.online()&&access===undefined?updating():!access?note(absent)+err+retry:
+    '<p class="night-state">'+statusText()+'</p>'+((!access.enabled||full)?'<p>'+copy+'</p>':'')+note(revoke)+err+
+    (consentError?retry:'')+
+    (access.enabled?
+      (access.together?(full?'':btn('night-shared',D('Zu euren Tipps','Společné tipy'),'button full primary')):(!consentError?retry:''))+
+      btn('night-off',D('Vergleich ausschalten','Vypnout porovnání'),'button outline full'):
+      btn('night-on',D('Vergleich erlauben','Povolit porovnání'),'button primary full','',consentError?'disabled':'')))+
+      (full?btn('tipstab',D('Bei meinen Tipps bleiben','Zůstat u mých tipů'),'linkbutton','','data-value="mine"'):'')+'</section>';
+ }
+ async function checkStatus(enabled,quiet=false){
+  if(checking||!cloud.online())return;
+  const edit=typeof enabled==='boolean';
+  if(edit&&!access)return;
+  checking=true;consentError='';
+  if(edit)invalidate();
+  if(!quiet&&!modalType)render();
+  try{
+   const res=await cloud.eveningRequest(edit?'night.consent':'night.status',edit?{enabled,revision:access.revision}:{});
+   if(!validAccess(res.status))throw Error('DATA_INVALID');
+   receiveStatus(res.status);
+  }catch(e){
+   consentError=errorName(e);
+   if(consentError==='CONFLICT'){
+    try{receiveStatus((await cloud.eveningRequest('night.status')).status);consentError='';}catch(_){}
+   }
+   if(access===undefined)access=null;
+   invalidate();
+  }finally{
+   checking=false;
+   if(cloud.active()&&!modalType&&['tips','profile','night'].includes(page))render();
+  }
+ }
+ function watchAccess(){
+  if(!cloud.active()||page!=='tips'||!access)return;
+  if(!both()){
+   if(!document.hidden&&picks.some(x=>{const o=offers.get(offerKey(x.f.id,choice().region));return o&&!freshRegion(o)})){invalidate();render()}
+   return;
+  }
+  if(document.hidden){invalidate();$('#main').innerHTML='';return}
+  if(picks.some(x=>{const o=offers.get(offerKey(x.f.id,choice().region));return o&&!freshRegion(o)}))invalidate();
+  checkStatus(undefined,true);
+ }
+ if(typeof window.addEventListener==='function'){
+  document.addEventListener('visibilitychange',()=>{
+   if(cloud.active()&&page==='tips'&&!both()&&!document.hidden)render();
+   else watchAccess();
+  });
+  window.addEventListener('pageshow',e=>{if(e.persisted)watchAccess()});
+  setInterval(()=>{if(!document.hidden&&!modalType)watchAccess()},60000);
+ }
+ const unfolded=new Set();
+ function shortChips(key,options,selected,max,all){
+  const show=unfolded.has(key);
+  const ready=options.filter(([v],i)=>i<max||selected.includes(v));
+  const link=ready.length===options.length?'':btn('night-expand',show?D('Weniger','Méně'):D('Weitere','Další')+' +'+(options.length-ready.length),'chip more-night','','data-value="'+key+'" aria-expanded="'+show+'"');
+  return chips(key,show?options:ready,selected,all).slice(0,-6)+link+'</div>';
+ }
+ function editNight(){
+  unfolded.clear();
+  const cfg=choice();
+  night={type:cfg.type,time:cfg.minutes?String(cfg.minutes):'all',subs:cfg.only,region:cfg.region,services:cfg.providers.slice(),hide:cfg.hide,apply:!!plan};
+  nightGenres=cfg.genres.slice();moods=cfg.moods.slice();
+  show('night');
+ }
+ function nightView(){
+  const options=subscriptionValues.map(n=>[n,n]);
+  const check=(key,v,text)=>'<label class="check"><input type="checkbox" data-change="'+key+'" '+(v?'checked':'')+'>'+text+'</label>';
+  const all=night.services||[];
+  const countries='<select aria-label="'+D('Streamingland','Země streamování')+'" data-change="nightCountry">'+['DE','CZ'].map(v=>'<option value="'+v+'" '+(v===night.region?'selected':'')+'>'+country(v)+'</option>').join('')+'</select>';
+  const title='<div class="night-heading">'+btn('night-back','','plain','left','aria-label="'+D('Zurück','Zpět')+'"')+'<h1>'+nightTitle()+'</h1>'+badgePair()+'</div>';
+  if(both()&&cloud.active()&&(!access?.together||consentError))return title+scopeTabs()+privacyPanel(true);
+  return '<div class="filmnight">'+title+scopeTabs()+
+   '<div class="section">'+seg('nighttype',types(),night.type)+'</div>'+
+   block(D('Welche Stimmung passt heute?','Jaká nálada se dnes hodí?'),shortChips('mood',moodNames(),moods,3,D('Überraschung','Překvapení')))+
+   block(D('Genres','Žánry'),shortChips('ngenre',forType(night.type).map(([v,d,c])=>[v,D(d,c)]),nightGenres,5,D('Alle','Vše')))+
+   block(D('Wie viel Zeit habt ihr?','Kolik máte času?'),seg('time',[['60','60 min'],['90','90 min'],['120','120 min'],['all',D('Egal','Nezáleží')]],night.time)+
+    note(D('Bei Zeitlimit nur bekannte Laufzeiten. Bei Serien zählt die erste Folge.','Při časovém limitu jen známá délka. U seriálů se počítá první díl.')))+
+   '<section class="section"><div class="night-country"><h2>'+D('Wo schaut ihr heute?','Kde se dnes díváte?')+'</h2>'+countries+'</div>'+
+   '<div class="night-services">'+shortChips('night-service',options,all,3,null)+'</div>'+
+   check('nightSubs',night.subs,D('Nur in den gewählten Abos','Pouze ve vybraných předplatných'))+
+   check('nightHide',night.hide,D('Gesehene Titel ausblenden','Skrýt zhlédnuté tituly'))+
+   note(D('Nur für diesen Abend. Die Profile bleiben unverändert.','Pouze na tento večer. Profily se nezmění.'))+
+   (night.subs&&!all.length?note(D('Wähle mindestens ein Abo.','Vyber alespoň jedno předplatné.')):'')+'</section>'+
+   '<div class="quiz-go">'+btn('nightgo',D('Empfehlungen finden','Najít doporučení'),'button primary full','search',night.subs&&!all.length?'disabled':'')+'</div></div>';
+ }
+ function commitNight(){
+  if(night.subs&&!night.services.length)return;
+  plan={type:night.type,minutes:night.time==='all'?0:Number(night.time),genres:nightGenres.slice(),moods:moods.slice(),
+   region:night.region,providers:night.services.slice(),only:night.subs,hide:night.hide};
+  tipType=night.type;tipsOnly=night.subs;night.apply=true;pageNum=1;invalidate();show('tips');
+ }
+ function filters(){
+  const p=choice();
+  const labels=[types().find(([v])=>v===p.type)[1],p.minutes?D('bis ','do ')+p.minutes+' min':'',p.only?p.providers.length+D(p.providers.length===1?' Abo':' Abos',p.providers.length===1?' služba':p.providers.length<5?' služby':' služeb'):'',p.region].filter(Boolean);
+  return btn('night','<span>'+labels.join(' · ')+'</span><span>'+D('Ändern','Upravit')+' ›</span>','night-edit');
+ }
+ function streaming(x){
+  const cfg=choice(),o=offers.get(offerKey(x.f.id,cfg.region));
+  if(!o||!freshRegion(o))return '<span class="small">'+D('Streaming ungeprüft','Dostupnost neověřena')+'</span>';
+  const match=o.groups.flatrate.filter(p=>p.sub&&cfg.providers.includes(p.sub));
+  const names=providerNames(match);
+  const other=Object.keys(offerNames()).find(k=>o.groups[k].length);
+  const label=names.length?'✓ '+names.join(', ')+D(' · im Abo',' · v předplatném'):
+   other?offerNames()[other]+' · '+providerNames(o.groups[other]).slice(0,2).join(', '):D('Kein Angebot gemeldet','Žádná nabídka nenalezena');
+  return '<span class="night-availability'+(names.length?' included':'')+'">'+label+'</span>';
+ }
+ function freshRegion(o){return o&&!offerErrors.has(offerKey(o.id,o.region))&&Date.now()-o.at<offerTTL}
+ function liveMatch(x){
+  const p=choice(),o=offers.get(offerKey(x.f.id,p.region));
+  return !p.only||freshRegion(o)&&o.groups.flatrate.some(r=>r.sub&&p.providers.includes(r.sub));
+ }
+ function explanation(x){
+  const names=(x.reasons||[]).map(id=>genresTable.find(row=>row[0]===id)?.[language==='cz'?2:1]).filter(Boolean);
+  const cfg=choice(),o=offers.get(offerKey(x.f.id,cfg.region));
+  const lines=[];
+  if(!x.known)lines.push(D('Für eine sichere Einschätzung fehlen passende Bewertungen. Filme und Serien zählen getrennt.','Pro jistější odhad chybí vhodná hodnocení. Filmy a seriály se posuzují zvlášť.'));
+  else if(names.length)lines.push((both()?D('Diese Genres kommen bei euch beiden gut an.','Tyto žánry máte oba rádi.'):D('Deine Bewertungen sprechen für diese Genres.','Podle tvých hodnocení ti sedí tyto žánry.'))+' '+names.join(' · '));
+  else lines.push(both()?D('Verschiedene Genres dieses Titels passen zu euren jeweiligen Vorlieben.','Různé žánry tohoto titulu odpovídají vkusu každého z vás.'):D('Die Genres passen zu deinen bisherigen Bewertungen.','Žánry odpovídají tvým hodnocením.'));
+  const moods=(x.matchedMoods||[]).map(k=>moodNames().find(m=>m[0]===k)?.[1]).filter(Boolean);
+  if(moods.length)lines.push(D('Stimmung','Nálada')+' · '+moods.join(' · '));
+  if(x.saved)lines.push(both()?D('Steht auf eurer gemeinsamen Watchlist.','Je na vašem společném seznamu.'):D('Steht auf deiner Watchlist.','Je na tvém seznamu.'));
+  if(cfg.minutes&&x.minutes)lines.push((cfg.minutes-x.minutes)+D(' Minuten bleiben übrig.',' min zbývá.'));
+  if(freshRegion(o))lines.push('JustWatch · TMDB · '+o.region+' · '+when(o.at));
+  return '<div id="night-reason" class="night-reason">'+lines.map(t=>'<p>'+t+'</p>').join('')+'</div>';
+ }
+ function suggestion(x,hero){
+  const f=x.f;
+  const meta=[f.type==='tv'?(x.minutes?D('S1 · Folge 1','1. řada · 1. díl'):D('Serie','Seriál')):D('Film','Film'),genres(f).split(' · ').slice(0,2).join(' · '),x.minutes?x.minutes+' min':''].filter(Boolean).join(' · ');
+  const info='<span class="night-meta">'+meta+'</span>'+streaming(x);
+  const label=x.known?(both()?D('Passt zu euch beiden','Sedí vám oběma'):D('Passt zu dir','Sedí ti')):D('Zum Entdecken','K objevování');
+  const reason=explain===f.id;
+  const action=btn('night-why',(f.type==='movie'?D('Warum dieser Film?','Proč právě tento film?'):D('Warum diese Serie?','Proč právě tento seriál?'))+' '+(reason?'−':'›'),'night-why','','data-id="'+f.id+'" aria-expanded="'+reason+'"');
+  const save=x.saved?'<span class="night-saved">'+ico('bookmark')+(both()?D('Gemeinsame Watchlist','Společný seznam'):D('Meine Watchlist','Můj seznam'))+'</span>':'';
+  const main=hero?'<span class="night-hero">'+back(f,'night-bg')+save+'<strong>'+filmName(f)+'</strong></span>'+info:
+   '<span class="night-poster">'+photo(f,'w185')+'</span><span class="night-item"><strong>'+filmName(f)+'</strong>'+info+'</span>'+ico('chevron');
+  return '<article class="night-card '+(hero?'first':'alt')+'">'+btn('detail',main,'night-main','','data-id="'+f.id+'"')+
+   (hero?'<div class="night-fit">'+badgePair()+'<span>'+label+'</span></div>':'')+action+(reason?explanation(x):'')+'</article>';
+ }
+ function noResult(){
+  const cfg=choice();
+  const line=cfg.only?D('Kein bestätigter Abo-Treffer in dieser Auswahl.','Ve výběru není žádný ověřený titul v předplatném.'):D('Kein passender Titel in dieser Auswahl.','V tomto výběru není žádný vhodný titul.');
+  return '<section class="empty section"><h2>'+D('Auswahl anpassen','Změnit výběr')+'</h2><p>'+line+'</p>'+
+   (cfg.minutes&&cfg.minutes<120?btn('night-longer',D('Bis ','Do ')+(cfg.minutes===60?'90':'120')+' min','button primary full'):'')+
+   (cfg.type==='movie'&&cfg.minutes?btn('night-tv',D('Eine Folge bis ','Jeden díl do ')+cfg.minutes+' min','button outline full'):'')+
+   btn('night',D('Alle Filter bearbeiten','Upravit filtry'),'button outline full')+
+   btn('clearfilter',D('Filter zurücksetzen','Zrušit filtry'),'linkbutton')+'</section>';
+ }
+ function tipsView(){
+  const head=scopeTabs();
+  if(both()&&cloud.active()&&(!access?.together||consentError||checking&&!picks.length))return head+privacyPanel(true);
+  const top=head+filters(),remote=cloud.online()&&access;
+  let rows,notice='';
+  if(remote){
+   if(cloud.syncState()==='error')return top+note(D('Bitte zuerst die Änderungen im Profil abgleichen.','Nejdřív synchronizuj změny v profilu.'))+btn('profile',D('Zum Profil','Do profilu'),'button full');
+   if(phase==='error')return top+note(serviceMessage(failure))+btn('retry-tips',D('Erneut versuchen','Zkusit znovu'),'button full');
+   if(phase!=='ready'||cloud.syncState()!=='ready')return top+'<p class="night-loading" role="status">'+D('Empfehlungen werden geprüft …','Ověřuji doporučení …')+'</p>';
+   rows=picks.filter(liveMatch);
+   if(partial)notice=note(D('Einige Angebote konnten nicht bestätigt werden.','Některé nabídky se nepodařilo ověřit.'));
+  }else{
+   if(cloud.online()&&access===undefined)return top+updating();
+   rows=legacyRank().slice(0,3).map(x=>({...x,minutes:x.f.type==='movie'?x.f.minutes:0,saved:lists[both()?'both':profile].has(x.f.id)}));
+   notice=tipNote();
+   if(!rows.length&&tipState==='loading')return top+notice;
+  }
+  const stamps=rows.map(x=>offers.get(offerKey(x.f.id,choice().region))).filter(freshRegion).map(o=>o.at);
+  const credit=stamps.length?note('JustWatch · TMDB · '+country(choice().region)+' · '+when(Math.min(...stamps))):'';
+  return top+notice+(rows.length?rows.map((x,i)=>(i===1?'<h2 class="night-more">'+(rows.length===3?D('Zwei Alternativen','Další dva tipy'):D('Eine Alternative','Další tip'))+'</h2>':'')+suggestion(x,i===0)).join('')+credit:noResult())+
+   (remote?btn('night-more',D('Weitere Vorschläge','Další tipy'),'button outline full section','refresh'):'');
+ }
+ async function loadPicks(){
+  if(document.hidden||cloud.syncState()!=='ready'||both()&&(!access?.together||consentError||checking))return;
+  const query={...choice(),scope:tipsTab,lang:locale().lang,page:pageNum},lang=language;
+  const key=JSON.stringify(query);
+  if(requestKey===key)return;
+  const ticket=++serial;
+  requestKey=key;phase='loading';picks=[];partial=false;
+  try{
+   const d=await cloud.eveningRequest('night.picks',{query});
+   if(ticket!==serial||!cloud.online())return;
+   if(!validAccess(d.status))throw Error('DATA_INVALID');
+   if(d.status.revision!==access?.revision){
+    receiveStatus(d.status);
+    if(page==='tips')render();
+    return;
+   }
+   if(!Array.isArray(d.items)||d.items.length>3)throw Error('DATA_INVALID');
+   const used=new Set();
+   for(const x of d.items){
+    const id=x.item?.id;
+    if(!idOK(id)||used.has(id)||(query.type!=='all'&&!id.startsWith(query.type+'/'))||
+       query.minutes&&(!num(x.minutes)||x.minutes>query.minutes))continue;
+    const f=absorb(x.item,lang);if(!f)continue;
+    if(validOffer(x.offer,query.region)&&x.offer.id===id){
+     const key=offerKey(id,query.region),prev=offers.get(key);
+     if(!prev||prev.at<=x.offer.at){offers.set(key,x.offer);offerErrors.delete(key)}
+    }
+    used.add(id);
+    picks.push({f,minutes:num(x.minutes),saved:x.saved===true,known:x.known===true,
+      reasons:Array.isArray(x.reasons)?x.reasons:[],matchedMoods:Array.isArray(x.matchedMoods)?x.matchedMoods:[]});
+   }
+   partial=!!d.incomplete;phase='ready';
+  }catch(e){if(ticket!==serial)return;failure=errorName(e);phase='error'}
+  if(ticket===serial&&page==='tips'&&!modalType&&cloud.active())render();
+ }
+ function eveningAction(a,v,id){
+  switch(a){
+   case 'night':editNight();break;
+   case 'night-back':if(plan){nightGenres=plan.genres.slice();moods=plan.moods.slice();night.time=String(plan.minutes||'all');night.hide=plan.hide}show('tips');break;
+   case 'night-expand':if(unfolded.has(v))unfolded.delete(v);else unfolded.add(v);render();break;
+   case 'night-service':if(subscriptionValues.includes(v)){night.services=toggle(night.services,v);render()}break;
+   case 'nightgo':commitNight();break;
+   case 'tips':pageNum=1;invalidate();show('tips');break;
+   case 'tipstab':case 'night-shared':
+    tipsTab=a==='night-shared'?'both':v==='both'?'both':'mine';pageNum=1;invalidate();
+    if(page==='night'&&a==='tipstab')render();else show('tips');
+    break;
+   case 'night-on':case 'night-off':if(!checking)checkStatus(a==='night-on');break;
+   case 'night-check':checkStatus();break;
+   case 'night-more':pageNum=pageNum%15+1;invalidate();show('tips');break;
+   case 'retry-tips':invalidate();render();break;
+   case 'night-why':explain=explain===id?'':id;render();break;
+   case 'night-longer':case 'night-tv':{
+    const p=choice();
+    if(a==='night-tv'){p.type='tv';p.genres=values(expanded(p.genres),'tv')}
+    else p.minutes=p.minutes===60?90:120;
+    plan=p;tipType=p.type;night.type=p.type;night.time=String(p.minutes);nightGenres=p.genres.slice();
+    pageNum=1;invalidate();show('tips');break;
+   }
+   case 'clearfilter':plan=null;night.apply=false;tipType='all';tipsOnly=false;nightGenres=[];moods=[];pageNum=1;invalidate();show('tips');break;
+   default:return false;
+  }
+  return true;
+ }
+
  let tipReq='',tipState='',tipError='',tipSet=new Set();
  function suggestionQuery(){
   const selected=night.apply?nightGenres:[],mood=night.apply?moodNames().filter(([v])=>moods.includes(v)).flatMap(x=>x[2]):[];
   return list('popular',tipType,1,{genres:expanded(selected.length?selected:mood),minutes:night.apply&&night.time!=='all'?+night.time:0,
-   providers:tipsOnly?currentPrefs().subs:[],offer:tipsOnly?'flatrate':''});
+   providers:tipsOnly?(plan?.providers||currentPrefs().subs):[],offer:tipsOnly?'flatrate':''});
  }
- function ranked(){
+ function legacyRank(){
   const g=night.apply?nightGenres:[],m=night.apply?moodNames().filter(([k])=>moods.includes(k)):[];
   const score=f=>hits(f,g)*2+m.filter(x=>hits(f,x[2])).length;
   const fs=films.filter(f=>!f.upcoming&&fits(f,tipType,g)&&(!m.length||g.length||score(f)>0)&&
-    (!tipsOnly||mine(f.id).length>0)&&
-    (!night.apply||night.time==='all'||(f.type==='movie'&&((f.minutes>0&&f.minutes<=+night.time)||tipSet.has(f.id)))));
+    (!tipsOnly||fresh(f.id)&&offerFor(f.id).groups.flatrate.some(p=>plan?.providers.includes(p.sub)))&&
+    (!night.apply||night.time==='all'||(f.type==='movie'&&f.minutes>0&&f.minutes<=+night.time)));
   return recommendationResults(fs,tipsTab).sort((a,b)=>score(b.f)-score(a.f));
  }
  function tipNote(){
   if(!cloud.online())return note(tipsOnly?D('Für den Abo-Filter bitte anmelden.','Pro filtr předplatného se přihlas.'):D('Lokale Auswahl','Místní výběr'));
-  if(tipsOnly&&!currentPrefs().subs.length)return note(D('Wähle im Profil deine Abos.','Vyber v profilu předplatné.'))+btn('profile',D('Zu meinen Abos','Moje předplatné'),'linkbutton');
+  if(tipsOnly&&!(plan?.providers||currentPrefs().subs).length)return note(D('Wähle im Profil deine Abos.','Vyber v profilu předplatné.'))+btn('profile',D('Zu meinen Abos','Moje předplatné'),'linkbutton');
   const warning=tipsOnly?offerStatus([...tipSet]):'';
   if(tipState==='error'||warning&&![...tipSet].some(id=>pendingOffers.has(offerKey(id)))){
    return (tipState==='error'?note(serviceMessage(tipError)):warning)+btn('retry-tips',D('Erneut versuchen','Zkusit znovu'),'linkbutton');
@@ -1611,18 +1965,18 @@ const catalog=(()=>{
   return note(tipState==='loading'?D('Suche bei TMDB …','Hledám v TMDB …'):tipsOnly?source():D('Lokale Auswahl und TMDB','Místní výběr a TMDB'))+warning;
  }
  async function refreshTips(){
-  if(!cloud.online())return;
-  if(tipsOnly&&!currentPrefs().subs.length){tipReq='';tipState='';tipSet.clear();return}
-  const q=suggestionQuery(),key=JSON.stringify(q),lang=language;
+  if(!cloud.online()||access||access===undefined)return;
+  if(tipsOnly&&!(plan?.providers||currentPrefs().subs).length){tipReq='';tipState='';tipSet.clear();return}
+  const q={...suggestionQuery(),region:plan?.region||currentPrefs().region},key=JSON.stringify(q),lang=language;
   if(key===tipReq)return;
   tipReq=key;tipState='loading';tipSet.clear();render();
   try{
    const d=await cloud.catalogRequest(q);
-   if(tipReq!==key||!cloud.active())return;
+   if(tipReq!==key||!cloud.active()||access)return;
    for(const row of d.items){const f=absorb(row,lang);if(f){f.upcoming=false;tipSet.add(f.id)}}
    if(tipsOnly){
     await checkOffers([...tipSet]);
-    if(tipReq!==key||!cloud.active())return;
+    if(tipReq!==key||!cloud.active()||access)return;
    }
    tipState='ready';
   }catch(e){if(tipReq!==key)return;tipState='error';tipError=errorName(e)}
@@ -1631,6 +1985,7 @@ const catalog=(()=>{
 
 
  function handle(a,v,id){
+  if(eveningAction(a,v,id))return true;
   switch(a){
    case 'setup':quizType=v;chosen=[];show('setup');break;
    case 'qtype':quizType=v;chosen=values(chosen,v);render();break;
@@ -1663,10 +2018,11 @@ const catalog=(()=>{
    }
    case 'quiz-tips':
     if(!['moviequiz','match'].includes(page))break;
+    plan=null;invalidate();moods=[];nightGenres=[];
     tipType=quizType;tipsTab=cloud.active()||(!pair()&&page!=='match')?'mine':'both';
     tipsOnly=false;night.apply=false;tipReq='';tipState='';tipSet.clear();hydrationBudget=24;show('tips');break;
-   case 'retry-tips':tipReq='';render();break;
-   case 'tips':case 'nightgo':tipReq='';tipSet.clear();hydrationBudget=24;return false;
+
+
    default:return false;
   }
   return true;
@@ -1679,10 +2035,15 @@ const catalog=(()=>{
   if(page==='detail')expand();
   if(page==='watch')searchWatch();
   if(page==='detail'||page==='watch')autoCheck();
-  if(['watch','tips','rated'].includes(page))hydrate();
-  if(page==='tips')refreshTips();
+  if(['watch','rated','moviequiz','match','home'].includes(page))hydrate();
+  if(page==='tips'){
+   if(cloud.online()&&access)loadPicks();
+   else if(!cloud.active()||tipsTab==='mine'){hydrate();refreshTips()}
+  }else if(page!=='detail'||prevPage!=='tips'){invalidate()}
+  if(page==='profile'&&cloud.online()&&access===undefined)checkStatus();
+  if(page==='tips'&&cloud.online()&&access===undefined)checkStatus();
  }
- return {noTips:()=>tipState==='loading'?D('Tipps werden geladen …','Načítám tipy …'):tipsOnly?D('Noch keine bestätigten Abo-Treffer.','Zatím žádné ověřené výsledky pro předplatné.'):D('Keine passenden Titel.','Žádné odpovídající tituly.'),watchView,setOfferFilter,offerLines,offerDetails,checked:fresh,setup,nightView,ranked,tipNote,ratePanel,facts,missing,watchNote,handle,begin,hasMore,end,after,early,skeleton,remember};
+ return {noTips:()=>tipState==='loading'?D('Tipps werden geladen …','Načítám tipy …'):tipsOnly?D('Noch keine bestätigten Abo-Treffer.','Zatím žádné ověřené výsledky pro předplatné.'):D('Keine passenden Titel.','Žádné odpovídající tituly.'),watchView,setOfferFilter,offerLines,offerDetails,checked:fresh,setup,nightView,ranked:legacyRank,tipsView,receiveStatus,invalidate,privacyPanel,resetEvening(){plan=null;night.apply=false;tipsOnly=false;pageNum=1;invalidate()},tipNote,ratePanel,facts,missing,watchNote,handle,begin,hasMore,end,after,early,skeleton,remember};
 })();
 
 
