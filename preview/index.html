@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7Tr+jEJeXuOKEH1zxOwhMMHXltMxKtGZ7AM3G0rxQIY='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-70HmlzaFUGjZImEdoCxCBTrF3a8XwJ7ytrRyMhrRqG8='; style-src 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org; font-src data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="application-name" content="The Film Box">
 <meta name="apple-mobile-web-app-title" content="The Film Box">
 <link rel="manifest" href="./manifest.webmanifest?v=42">
@@ -126,6 +126,10 @@ h1,h2,h3,.greeting,.film-title,.quiz-heading strong,.match-title,.tile strong,.b
 .quiz-go p{text-align:center;margin:4px 0 9px}
 .multi button:focus-visible{outline:2px solid #f7d189;outline-offset:2px}
 .primary-home-status{font-size:13px;color:var(--muted)}
+
+#watch-search{min-width:0;width:100%;height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px}
+#watch-search::placeholder{color:var(--muted)}
+#main .listcard[hidden],#watch-none[hidden]{display:none}
 
 .quiz-heading .sub{text-wrap:balance}
 .quiz-end h2{color:var(--text,#f8f6f1);margin-bottom:4px}
@@ -688,7 +692,11 @@ if(modalType==='add'){titleText=D('Auf welche Watchlist?','Do kterého seznamu?'
 if(modalType==='avatar'){titleText=D('Avatar auswählen','Vybrat avatar')+' · '+avatarOwner;body=avatarChoices()}
 if(modalType==='reset'){titleText=D('Vorschau zurücksetzen?','Obnovit náhled?');body='<p class="sub">'+D('Alle lokal gespeicherten Testbewertungen, Interessen und Watchlists beider Profile werden geleert. Echte Daten werden nicht berührt.','Místní zkušební hodnocení, zájmy a seznamy obou profilů budou vymazány. Skutečná data zůstanou beze změny.')+'</p>'+btn('resetdo',D('Zurücksetzen','Obnovit'),'button danger full')}
 m.innerHTML='<div class="dialog-backdrop" data-action="dismissoutside"><section class="sheet'+(modalType==='avatar'?' avatar-sheet':'')+'" role="dialog" aria-modal="true" aria-label="'+titleText+'"><div class="sheet-head"><h2>'+titleText+'</h2>'+btn('close','','plain','x','aria-label="'+D('Schließen','Zavřít')+'"')+'</div>'+body+'</section></div>'}
-function render(){renderHeader();renderNav();const views={home,quizmenu,setup:quizmenu,moviequiz:()=>quiz(false),match:()=>quiz(true),watch,tips,detail,profile:settingProfile,rated:ratingsView,night:nightPage,matchdone:matchDone};$('#main').innerHTML=views[page]();renderModal();document.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>im.hidden=true,{once:true}));wireSwipe();catalog.after()}
+function render(){
+ const field=document.activeElement,caret=page==='watch'&&field?.id==='watch-search'?[field.selectionStart,field.selectionEnd]:null;
+ renderHeader();renderNav();const views={home,quizmenu,setup:quizmenu,moviequiz:()=>quiz(false),match:()=>quiz(true),watch,tips,detail,profile:settingProfile,rated:ratingsView,night:nightPage,matchdone:matchDone};$('#main').innerHTML=views[page]();renderModal();document.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>im.hidden=true,{once:true}));wireSwipe();catalog.after();
+ if(caret){const el=$('#watch-search');if(el){el.focus({preventScroll:true});el.setSelectionRange(...caret)}}
+}
 function start(type,isMatch=false){if(!['movie','tv','all'].includes(type))return;quizType=type;roundDeck=isMatch?makeDeck(type):catalog.begin(type);turn=profile;history=[];skipped.clear();page=isMatch?'match':'moviequiz';if(!cloud.active()&&(pair()||isMatch)&&!nextFilm(isMatch))turn=people.find(x=>x!==profile);show(page)}
 function historyValid(h){const data=h.isMatch?interests:ratings;return h.skip?skipped.has('q'+h.p+h.id)&&!Object.hasOwn(data[h.p],h.id):data[h.p][h.id]===h.value}
 function skipQuiz(){if(page!=='moviequiz'||modalType)return;const f=nextFilm(false);if(!f)return;const p=activePerson();skipped.add('q'+p+f.id);history.push({p,id:f.id,isMatch:false,turn,skip:true});if(!cloud.active()&&pair()){turn=people.find(x=>x!==p);if(!nextFilm(false))turn=p}render()}
@@ -1207,7 +1215,7 @@ const catalog=(()=>{
  const offerKey=(id,region=currentPrefs().region)=>region+':'+id;
  const offers=new Map(),offerErrors=new Map(),pendingOffers=new Set(),attempted=new Set();
  const offerTTL=30*60*1000;
- let offerFilter='',oldBackend=false;
+ let offerFilter='',watchText='',oldBackend=false;
  const offerFor=id=>offers.get(offerKey(id));
  const fresh=id=>{
   const key=offerKey(id),o=offers.get(key);
@@ -1301,18 +1309,37 @@ const catalog=(()=>{
    (cloud.online()?btn('offer-one',D('Angebote aktualisieren','Aktualizovat nabídky'),'button full','refresh',busy?'disabled':''):'')+
    '<a class="button outline full" href="https://www.themoviedb.org/'+id+'/watch?locale='+currentPrefs().region+'" target="_blank" rel="noopener noreferrer">'+D('Anbieter bei TMDB ansehen','Zobrazit nabídky na TMDB')+ico('chevron')+'</a></div>');
  }
+ function searchWatch(){
+  if(page!=='watch')return;
+  const empty=$('#watch-none');
+  if(!empty)return;
+  const norm=t=>t.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const q=norm(watchText.trim());
+  let matches=0;
+  document.querySelectorAll('#main .listcard').forEach(el=>{
+   const name=el.querySelector('.listtitle strong');
+   const visible=!q||norm(name?.textContent||'').includes(q);
+   el.hidden=!visible;
+   if(visible)matches++;
+  });
+  empty.hidden=matches!==0;
+ }
+ document.addEventListener('input',e=>{
+  if(page==='watch'&&e.target.id==='watch-search'){watchText=e.target.value.slice(0,100);searchWatch()}
+ });
  function watchView(){
   const ids=watchIds(),busy=ids.some(id=>pendingOffers.has(offerKey(id)));
   const filters={'':D('Alle Titel','Všechny tituly'),mine:D('In meinen Abos','V mém předplatném'),...offerNames(),unknown:D('Ungeprüft','Neověřeno')};
   const shown=ids.filter(id=>!offerFilter||(offerFilter==='mine'?mine(id).length:offerFilter==='unknown'?!fresh(id):fresh(id)&&offerFor(id).groups[offerFilter]?.length));
   const todo=ids.filter(id=>!fresh(id)),checked=ids.length-todo.length;
   const label=todo.length&&checked?D('Weitere Titel prüfen','Ověřit další tituly'):D('Streaming aktualisieren','Aktualizovat dostupnost');
-  const tools=ids.length?'<label class="offer-picker">'+D('Angebot','Nabídka')+'<select data-change="offers">'+Object.entries(filters).map(([v,t])=>'<option value="'+v+'" '+(v===offerFilter?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
+  const prompt=D('In dieser Liste suchen','Hledat v tomto seznamu');
+  const tools=ids.length?'<input id="watch-search" type="search" autocomplete="off" maxlength="100" placeholder="'+prompt+'" aria-label="'+prompt+'" value="'+esc(watchText)+'"><label class="offer-picker">'+D('Angebot','Nabídka')+'<select data-change="offers">'+Object.entries(filters).map(([v,t])=>'<option value="'+v+'" '+(v===offerFilter?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
    (offerFilter==='mine'?note(currentPrefs().subs.map(esc).join(' · ')||D('Wähle deine Abos im Profil.','Vyber v profilu předplatné.'))+btn('profile',D('Dienste ändern','Upravit služby'),'linkbutton'):'')+
    (cloud.online()?btn('offer-list',busy?D('Prüfung läuft …','Ověřuji …'):label,'button outline full','refresh',busy?'disabled':''):'')+
    '<div role="status">'+note(source()+' · '+checked+'/'+ids.length+D(' geprüft',' ověřeno'))+offerStatus(ids)+'</div>':'';
   return pageTitle('Watchlist')+watchNote(watchTab==='both'?'both':profile)+'<div class="tools">'+seg('watchtab',[['mine',D('Meine','Moje')],['both',D('Gemeinsam','Společné')]],watchTab)+tools+'</div><div class="cardlist">'+
-   (shown.length?shown.map(id=>listCard(find(id)||missing(id),'watch',watchTab)).join(''):ids.length?
+   (shown.length?shown.map(id=>listCard(find(id)||missing(id),'watch',watchTab)).join('')+'<div hidden id="watch-none" class="empty" role="status">'+D('Kein passender Titel in dieser Auswahl.','V tomto výběru není žádný odpovídající titul.')+btn('offer-clear',D('Alle Titel anzeigen','Zobrazit vše'),'button full')+'</div>':ids.length?
     '<div class="empty">'+(busy?D('Suche läuft …','Hledám …'):D('Für diesen Filter gibt es bisher keine Treffer.','Tomuto filtru zatím nic neodpovídá.'))+btn('offer-clear',D('Alle Titel anzeigen','Zobrazit vše'),'button full')+'</div>':
     '<div class="empty">'+ico('bookmark')+'<p>'+D('Merke einen Titel im Quiz oder in den Tipps.','Ulož si titul v kvízu nebo v tipech.')+'</p>'+btn('quizmenu',D('Zum Quiz','Do kvízu'),'button outline')+'</div>')+'</div>';
  }
@@ -1626,8 +1653,8 @@ const catalog=(()=>{
    case 'detail':
     if(!find(id)&&!(page==='rated'&&idOK(id)&&Object.hasOwn(ratings[profile],id)))return true;
     return false;
-   case 'watch':case 'watchtab':hydrationBudget=24;offerFilter='';return false;
-   case 'offer-clear':offerFilter='';render();break;
+   case 'watch':case 'watchtab':hydrationBudget=24;offerFilter='';watchText='';return false;
+   case 'offer-clear':offerFilter='';watchText='';render();break;
    case 'offer-one':if(page==='detail')checkOffers([detailId],true);break;
    case 'offer-list':{
     if(page!=='watch')break;
@@ -1650,6 +1677,7 @@ const catalog=(()=>{
 
   if(page==='moviequiz')replenish();
   if(page==='detail')expand();
+  if(page==='watch')searchWatch();
   if(page==='detail'||page==='watch')autoCheck();
   if(['watch','tips','rated'].includes(page))hydrate();
   if(page==='tips')refreshTips();
